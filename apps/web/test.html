@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHRONOS | 给未来的契约</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 GSAP 动画库 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <!-- 引入中英文字体库 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Noto+Serif+SC:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #030305;
+            --accent-glow: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden; /* 防止原生滚动条破坏体验 */
+            cursor: none; /* 隐藏原生鼠标，使用自定义跟随器 */
+        }
+
+        .serif { font-family: 'Noto Serif SC', serif; }
+        
+        /* 背景粒子层 */
+        #canvas-bg {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            z-index: -1;
+            background: radial-gradient(circle at center, #111 0%, #000 100%);
+        }
+
+        /* 自定义鼠标 */
+        #cursor {
+            position: fixed; top: 0; left: 0;
+            width: 6px; height: 6px;
+            background: white; border-radius: 50%;
+            pointer-events: none; z-index: 9999;
+            mix-blend-mode: difference;
+        }
+        #cursor-follower {
+            position: fixed; top: 0; left: 0;
+            width: 36px; height: 36px;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 50%; pointer-events: none;
+            z-index: 9998; transition: width 0.3s, height 0.3s;
+        }
+
+        /* 极简无界输入框 */
+        .minimal-input {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            font-size: 1.25rem;
+            padding: 0.5rem 0;
+            width: 100%;
+            outline: none;
+            transition: all 0.4s ease;
+        }
+        .minimal-input:focus {
+            border-bottom: 1px solid rgba(255,255,255,1);
+            padding-left: 0.5rem; /* 聚焦时微小位移 */
+        }
+        .minimal-input::placeholder { color: rgba(255,255,255,0.2); }
+        
+        /* 玻璃拟态面板 */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 1px; /* 故意不用大圆角，增加冷峻感 */
+        }
+
+        /* 按钮光晕效果 */
+        .btn-glow {
+            position: relative;
+            background: transparent;
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+            overflow: hidden;
+            transition: all 0.5s ease;
+        }
+        .btn-glow:hover {
+            border-color: white;
+            background: white;
+            color: black;
+            box-shadow: 0 0 30px rgba(255,255,255,0.2);
+        }
+
+        /* 锁定红屏遮罩 */
+        .lock-screen {
+            background: rgba(10, 0, 0, 0.98);
+            backdrop-filter: blur(20px);
+        }
+
+        /* 数字字体等宽，防止倒计时抖动 */
+        .tabular-nums { font-variant-numeric: tabular-nums; }
+    </style>
+</head>
+<body>
+
+    <!-- 粒子背景 -->
+    <canvas id="canvas-bg"></canvas>
+
+    <!-- 自定义鼠标 -->
+    <div id="cursor"></div>
+    <div id="cursor-follower"></div>
+
+    <!-- 顶栏 -->
+    <nav class="fixed top-0 w-full p-8 flex justify-between items-center z-40 opacity-80 mix-blend-difference">
+        <div class="text-xs uppercase tracking-[0.4em] font-bold">CHRONOS</div>
+        <div class="text-xs uppercase tracking-widest text-gray-500 cursor-pointer hover:text-white transition">Vault [0]</div>
+    </nav>
+
+    <!-- SECTION 1: 首页 -->
+    <section id="view-hero" class="absolute inset-0 flex flex-col items-center justify-center text-center px-4 z-10">
+        <p class="uppercase tracking-[0.4em] text-xs text-gray-500 mb-8 element-hero">Phase 01 / 立约</p>
+        <h1 class="text-4xl md:text-6xl font-light mb-6 leading-tight tracking-wide element-hero">
+            你缺少的不是计划。<br>
+            <span class="serif italic text-gray-400">你缺少的是不可逆转的决心。</span>
+        </h1>
+        <p class="text-gray-500 max-w-lg mb-16 text-sm md:text-base leading-relaxed element-hero font-light">
+            写给未来的契约。一旦封存，即成永恒，不可篡改、不可撤回。到期之日，你唯有直面现实。
+        </p>
+        <button onclick="navTo('view-draft')" class="btn-glow px-10 py-4 text-xs tracking-[0.3em] uppercase element-hero interactive">
+            起草契约 (Initiate)
+        </button>
+    </section>
+
+    <!-- SECTION 2: 撰写契约 -->
+    <section id="view-draft" class="absolute inset-0 flex flex-col items-center justify-center px-4 z-10 hidden">
+        <div class="max-w-3xl w-full glass-panel p-10 md:p-16 relative">
+            <h2 class="text-3xl serif mb-12 text-center text-gray-200">The Covenant / 缔约</h2>
+            
+            <div class="space-y-12">
+                <div>
+                    <label class="block text-xs uppercase tracking-[0.2em] text-gray-500 mb-4">I. 目标 (The Objective)</label>
+                    <input type="text" id="input-goal" class="minimal-input serif interactive" placeholder="例如：在今年底之前，上线我的MVP并获得100个用户..." required>
+                </div>
+                
+                <div>
+                    <label class="block text-xs uppercase tracking-[0.2em] text-gray-500 mb-4">II. 期限 (The Reckoning)</label>
+                    <input type="date" id="input-date" class="minimal-input interactive" style="color-scheme: dark;" required>
+                </div>
+                
+                <div>
+                    <label class="block text-xs uppercase tracking-[0.2em] text-gray-500 mb-4">III. 筹码 (The Stakes - 为什么必须做?)</label>
+                    <textarea id="input-why" class="minimal-input serif text-base resize-none interactive" rows="1" placeholder="因为我不想再对未来的自己撒谎了..."></textarea>
+                </div>
+
+                <div class="pt-8 flex justify-between items-center border-t border-gray-800">
+                    <button onclick="navTo('view-hero')" class="text-gray-600 hover:text-white transition text-xs tracking-widest uppercase interactive">
+                        撤销 (Cancel)
+                    </button>
+                    <button onclick="triggerLockdown()" class="bg-white text-black px-8 py-4 text-xs font-bold tracking-[0.3em] uppercase hover:bg-gray-300 transition interactive">
+                        封存锁定 (Seal & Lock)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 锁定仪式全屏遮罩 -->
+    <div id="overlay-lock" class="fixed inset-0 lock-screen hidden flex-col items-center justify-center z-50 px-4 text-center">
+        <!-- 呼吸红圈 -->
+        <div class="w-32 h-32 border border-red-500/50 rounded-full flex items-center justify-center mb-10 relative">
+            <div class="absolute inset-0 rounded-full border border-red-500 animate-ping opacity-30"></div>
+            <span id="countdown-text" class="text-5xl text-red-500 tabular-nums font-light">10</span>
+        </div>
+        
+        <h2 class="text-2xl font-light mb-4 uppercase tracking-[0.3em] text-red-200">正在进入深层封存协议</h2>
+        <p class="text-red-400/60 max-w-md mx-auto mb-10 text-sm leading-relaxed tracking-wider">
+            警告：你的契约即将永久写入。你将无法修改目标或提前退出。你只有最后几秒钟可以反悔。
+        </p>
+        
+        <p class="serif italic text-2xl text-white mb-16 px-6 border-l border-red-500/30 text-left max-w-lg" id="summary-quote">
+            "..."
+        </p>
+
+        <button onclick="abortLockdown()" class="px-8 py-3 border border-gray-700 rounded-full text-gray-500 hover:text-white hover:border-white transition text-xs tracking-[0.2em] uppercase interactive">
+            打破玻璃 / 强行终止 (Abort)
+        </button>
+    </div>
+
+    <!-- 白屏闪烁层（封存成功的视觉冲击） -->
+    <div id="flash-screen" class="fixed inset-0 bg-white z-[60] hidden"></div>
+
+    <!-- SECTION 3: 归档页 -->
+    <section id="view-archive" class="absolute inset-0 flex flex-col items-center pt-32 px-4 z-10 hidden overflow-y-auto">
+        <div class="max-w-3xl w-full">
+            <header class="mb-16 flex justify-between items-end border-b border-white/10 pb-6">
+                <div>
+                    <h2 class="text-3xl font-light mb-2 tracking-widest">时光胶囊 / Vault</h2>
+                    <p class="text-gray-500 serif italic">无法被篡改的个人历史。</p>
+                </div>
+            </header>
+
+            <!-- 契约卡片 -->
+            <div class="glass-panel p-10 hover:-translate-y-2 transition duration-700 cursor-pointer group interactive">
+                <div class="flex justify-between items-start mb-10">
+                    <div class="px-4 py-1 bg-red-900/20 text-red-400 text-xs uppercase tracking-widest border border-red-500/20">
+                        Sealed / 已锁定
+                    </div>
+                    <div class="text-right">
+                        <p class="text-xs text-gray-500 uppercase tracking-widest mb-1">解封日期</p>
+                        <p class="text-2xl tabular-nums font-light tracking-wider" id="archive-date">2026.12.31</p>
+                    </div>
+                </div>
+                
+                <h3 class="text-2xl font-light mb-6 serif leading-relaxed" id="archive-goal">这里是用户的目标...</h3>
+                <p class="text-gray-500 text-sm font-light">" <span id="archive-why">因为我必须这么做</span> "</p>
+                
+                <div class="mt-12 pt-6 border-t border-white/5 flex justify-between items-center opacity-0 group-hover:opacity-100 transition duration-500">
+                    <span class="text-xs text-gray-600 uppercase tracking-widest tabular-nums">Hash: 0x9f8a...3b21</span>
+                    <span class="text-xs text-white uppercase tracking-widest border-b border-white/30 pb-1">追加附言 (Addendum) +</span>
+                </div>
+            </div>
+            
+            <div class="mt-16 text-center pb-20">
+                 <button onclick="navTo('view-hero')" class="text-gray-600 hover:text-white transition text-xs tracking-[0.2em] uppercase interactive pb-1">
+                    [+] 缔结新契约
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 交互脚本 -->
+    <script>
+        // --- 自定义鼠标跟随逻辑 ---
+        const cursor = document.getElementById('cursor');
+        const follower = document.getElementById('cursor-follower');
+        let mouseX = window.innerWidth/2, mouseY = window.innerHeight/2;
+        let cursorX = mouseX, cursorY = mouseY;
+        let followerX = mouseX, followerY = mouseY;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX; mouseY = e.clientY;
+        });
+
+        function animateCursor() {
+            // 阻尼跟随算法
+            cursorX += (mouseX - cursorX) * 0.5;
+            cursorY += (mouseY - cursorY) * 0.5;
+            followerX += (mouseX - followerX) * 0.1;
+            followerY += (mouseY - followerY) * 0.1;
+            
+            cursor.style.transform = `translate(${cursorX - 3}px, ${cursorY - 3}px)`;
+            follower.style.transform = `translate(${followerX - 18}px, ${followerY - 18}px)`;
+            requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+
+        // 鼠标悬停放大效果
+        document.querySelectorAll('.interactive, input, textarea').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                follower.style.width = '60px'; follower.style.height = '60px';
+                follower.style.transform = `translate(${followerX - 30}px, ${followerY - 30}px)`;
+                follower.style.borderColor = 'rgba(255,255,255,0.8)';
+            });
+            el.addEventListener('mouseleave', () => {
+                follower.style.width = '36px'; follower.style.height = '36px';
+                follower.style.borderColor = 'rgba(255,255,255,0.3)';
+            });
+        });
+
+        // --- 背景粒子动画 (原生 Canvas，性能极佳，模拟 3D 氛围) ---
+        const canvas = document.getElementById('canvas-bg');
+        const ctx = canvas.getContext('2d');
+        let w, h, particles = [];
+
+        function initCanvas() {
+            w = canvas.width = window.innerWidth;
+            h = canvas.height = window.innerHeight;
+            particles = [];
+            for(let i = 0; i < 150; i++) {
+                particles.push({
+                    x: Math.random() * w, y: Math.random() * h,
+                    vx: (Math.random() - 0.5) * 0.2, vy: (Math.random() - 0.5) * 0.2,
+                    size: Math.random() * 1.5,
+                    alpha: Math.random() * 0.5 + 0.1
+                });
+            }
+        }
+        window.addEventListener('resize', initCanvas);
+        initCanvas();
+
+        function drawParticles() {
+            ctx.clearRect(0, 0, w, h);
+            particles.forEach(p => {
+                p.x += p.vx; p.y += p.vy;
+                if(p.x < 0 || p.x > w) p.vx *= -1;
+                if(p.y < 0 || p.y > h) p.vy *= -1;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 255, 255, ${p.alpha})`;
+                ctx.fill();
+            });
+            requestAnimationFrame(drawParticles);
+        }
+        drawParticles();
+
+        // --- GSAP 页面切换路由 ---
+        const views = ['view-hero', 'view-draft', 'view-archive'];
+        
+        // 初始动画
+        gsap.from(".element-hero", { y: 40, opacity: 0, duration: 1.2, stagger: 0.1, ease: "power3.out", delay: 0.2 });
+
+        function navTo(targetId) {
+            const currentView = views.find(id => !document.getElementById(id).classList.contains('hidden'));
+            if(currentView === targetId) return;
+
+            // 淡出当前视图
+            gsap.to(`#${currentView}`, { 
+                opacity: 0, y: -30, duration: 0.5, ease: "power2.in",
+                onComplete: () => {
+                    document.getElementById(currentView).classList.add('hidden');
+                    document.getElementById(currentView).style.transform = ''; // reset
+                    
+                    // 显示目标视图并淡入
+                    const targetEl = document.getElementById(targetId);
+                    targetEl.classList.remove('hidden');
+                    gsap.fromTo(targetEl, 
+                        { opacity: 0, y: 30 }, 
+                        { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }
+                    );
+                }
+            });
+        }
+
+        // --- 核心业务逻辑：封存倒计时与揭晓 ---
+        let lockdownTimer = null;
+
+        function triggerLockdown() {
+            const goal = document.getElementById('input-goal').value;
+            const date = document.getElementById('input-date').value;
+            const why = document.getElementById('input-why').value;
+            
+            if(!goal || !date) {
+                alert("契约必须包含目标与期限。");
+                return;
+            }
+
+            // 更新信息
+            document.getElementById('summary-quote').innerText = `“ ${goal} ”`;
+            document.getElementById('archive-goal').innerText = goal;
+            document.getElementById('archive-date').innerText = date.replace(/-/g, '.');
+            document.getElementById('archive-why').innerText = why || '无附加理由';
+
+            // 显示锁定红屏
+            const overlay = document.getElementById('overlay-lock');
+            overlay.classList.remove('hidden');
+            overlay.style.display = 'flex';
+            gsap.fromTo(overlay, { opacity: 0 }, { opacity: 1, duration: 0.5 });
+            
+            let time = 10;
+            const cdText = document.getElementById('countdown-text');
+            cdText.innerText = time;
+            
+            lockdownTimer = setInterval(() => {
+                time--;
+                cdText.innerText = time;
+                // 剩余3秒时屏幕震动特效
+                if(time <= 3 && time > 0) {
+                    gsap.to(overlay, { x: 5, y: -5, duration: 0.05, yoyo: true, repeat: 5 });
+                }
+                if(time <= 0) {
+                    clearInterval(lockdownTimer);
+                    executeSeal();
+                }
+            }, 1000);
+        }
+
+        function abortLockdown() {
+            clearInterval(lockdownTimer);
+            const overlay = document.getElementById('overlay-lock');
+            gsap.to(overlay, { opacity: 0, duration: 0.5, onComplete: () => {
+                overlay.classList.add('hidden');
+                overlay.style.display = '';
+            }});
+        }
+
+        function executeSeal() {
+            const overlay = document.getElementById('overlay-lock');
+            const flash = document.getElementById('flash-screen');
+            
+            // 闪白特效（模拟“喀嚓”拍下快门/封存）
+            flash.classList.remove('hidden');
+            gsap.fromTo(flash, { opacity: 1 }, { opacity: 0, duration: 1.5, ease: "power2.out", onComplete: () => {
+                flash.classList.add('hidden');
+            }});
+
+            overlay.classList.add('hidden');
+            overlay.style.display = '';
+            
+            // 直接跳转到时光胶囊归档页
+            navTo('view-archive');
+        }
+    </script>
+</body>
+</html>

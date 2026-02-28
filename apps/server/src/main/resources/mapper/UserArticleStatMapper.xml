@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.echogle.server.mapper.UserArticleStatMapper">
+
+    <insert id="upsertReadProgress">
+        INSERT INTO user_article_stat (
+            user_id,
+            article_id,
+            is_favorite,
+            read_progress,
+            last_read_time,
+            is_deleted
+        ) VALUES (
+            #{userId},
+            #{articleId},
+            0,
+            #{progress},
+            #{lastReadTime},
+            0
+        )
+        ON DUPLICATE KEY UPDATE
+            read_progress = GREATEST(read_progress, #{progress}),
+            last_read_time = #{lastReadTime},
+            gmt_modified = CURRENT_TIMESTAMP
+    </insert>
+    <insert id="upsertFavorite">
+        INSERT INTO user_article_stat (
+            user_id,
+            article_id,
+            is_favorite,
+            is_deleted
+        ) VALUES (
+            #{userId},
+            #{articleId},
+            1,
+            0
+        )
+        ON DUPLICATE KEY UPDATE
+            is_favorite = 1,
+            gmt_modified = CURRENT_TIMESTAMP
+    </insert>
+</mapper>

@@ -1,0 +1,57 @@
+{
+  "simple": {
+    "word": [
+      {
+        "ukphone": "ˈæp(ə)l",
+        "usphone": "ˈæp(ə)l",
+        "ukspeech": "apple&type=1",
+        "usspeech": "apple&type=2"
+      }
+    ]
+  },
+  "ec": {
+    "word": [
+      {
+        "trs": [
+          {
+            "tr": [
+              {
+                "l": {
+                  "i": [
+                    "n. 苹果",
+                    "n. 苹果公司"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "tr": [
+              {
+                "l": {
+                  "i": [
+                    "v. 使苹果化"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "wfs": [
+          {
+            "wf": {
+              "name": "复数",
+              "value": "apples"
+            }
+          },
+          {
+            "wf": {
+              "name": "第三人称单数",
+              "value": "apples"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+﻿
+spring:
+  application:
+    name: echogle
+  profiles:
+    active: dev
+  datasource:
+    # 数据库连接配置
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://43.167.236.134:3306/echogle?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=GMT%2B8&allowPublicKeyRetrieval=true
+    username: __REPLACE_ME__
+    password: __REPLACE_ME__
+
+tencentcloud:
+  secretId: __REPLACE_ME__
+  secretKey: __REPLACE_ME__
+  ses:
+    region: ap-hongkong
+    fromEmail: Echogle <no-reply@echogle.com>
+    sendCodeTemplateId: 165000
+echogle:
+  jwt:
+    secret: __REPLACE_ME__
+    expiration: 604800000
+    renewal-threshold: 86400000
+  dict:
+    youdao:
+      base-url: https://dict.youdao.com
+      json-api-path: /jsonapi
+      voice-base-url: https://dict.youdao.com/dictvoice?audio=
+      connect-timeout-ms: 2000
+      read-timeout-ms: 4000
+  logging:
+    replay-enabled: true
+    body-max-length: 4096
+    response-max-length: 4096
+    header-trace-id-name: X-Trace-Id
+    exclude-paths:
+      - /error
+      - /static/**
+      - /favicon.ico
+      - /audio/**
+      - /actuator/**
+mybatis-plus:
+  type-aliases-package: com.echogle.server.entity
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: isDeleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0

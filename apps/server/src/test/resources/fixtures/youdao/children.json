@@ -1,0 +1,25 @@
+{
+  "individual": {
+    "return-phrase": "children"
+  },
+  "ec": {
+    "word": [
+      {
+        "prototype": "child",
+        "trs": [
+          {
+            "tr": [
+              {
+                "l": {
+                  "i": [
+                    "n. 孩子们（child 的复数）"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

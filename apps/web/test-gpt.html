@@ -1,0 +1,2511 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <title>TimeCapsule — 承诺锁定 / 到期揭晓（UI 原型）</title>
+  <style>
+    /*
+      TimeCapsule UI prototype
+      - single-file, no external deps
+      - localStorage persistence
+      - dynamic canvas background
+      - micro-interactions (tilt cards, long-press lock, reveal animation)
+    */
+
+    :root{
+      --bg0:#0b0d12;
+      --bg1:#0e1220;
+      --ink:#e9ecf4;
+      --muted:#aab1c4;
+      --muted2:#7f879c;
+      --line: rgba(255,255,255,.10);
+      --line2: rgba(255,255,255,.06);
+      --glass: rgba(255,255,255,.06);
+      --glass2: rgba(255,255,255,.10);
+      --shadow: 0 20px 60px rgba(0,0,0,.55);
+      --shadow2: 0 10px 25px rgba(0,0,0,.45);
+      --r16: 16px;
+      --r20: 20px;
+      --r28: 28px;
+      --pad: 18px;
+      --pad2: 22px;
+      --pad3: 28px;
+      --ease: cubic-bezier(.2,.9,.15,1);
+      --ease2: cubic-bezier(.16,1,.3,1);
+      --accentA: #6df0ff;
+      --accentB: #ffb56d;
+      --accentC: #9b7bff;
+      --ok:#68f7b8;
+      --bad:#ff5f7a;
+      --warn:#ffd36d;
+      --focus: 0 0 0 3px rgba(109,240,255,.25);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      --serif: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, "Noto Serif", serif;
+    }
+
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg0:#f6f7fb;
+        --bg1:#ffffff;
+        --ink:#0a1020;
+        --muted:#39425a;
+        --muted2:#5e6780;
+        --line: rgba(10,16,32,.10);
+        --line2: rgba(10,16,32,.06);
+        --glass: rgba(10,16,32,.04);
+        --glass2: rgba(10,16,32,.08);
+        --shadow: 0 22px 60px rgba(10,16,32,.16);
+        --shadow2: 0 12px 28px rgba(10,16,32,.14);
+        --focus: 0 0 0 3px rgba(76,210,255,.25);
+      }
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: var(--sans);
+      color: var(--ink);
+      background: radial-gradient(1200px 800px at 20% 10%, rgba(155,123,255,.22), transparent 55%),
+                  radial-gradient(1200px 800px at 80% 35%, rgba(255,181,109,.18), transparent 60%),
+                  radial-gradient(900px 700px at 55% 95%, rgba(109,240,255,.18), transparent 62%),
+                  linear-gradient(180deg, var(--bg0), var(--bg1));
+      overflow-x:hidden;
+    }
+
+    /* Subtle grit/noise without external assets */
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      background:
+        repeating-linear-gradient(90deg, rgba(255,255,255,.03) 0 1px, transparent 1px 3px),
+        radial-gradient(1200px 600px at 50% -10%, rgba(255,255,255,.04), transparent 65%);
+      mix-blend-mode: overlay;
+      opacity:.45;
+      transform: translateZ(0);
+    }
+
+    #bgCanvas{
+      position:fixed;
+      inset:0;
+      z-index:-1;
+      display:block;
+      filter: contrast(105%) saturate(105%);
+    }
+
+    /* Layout */
+    .wrap{
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 22px 18px 60px;
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      position:sticky;
+      top:0;
+      z-index:10;
+      padding: 14px 0;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      background: linear-gradient(180deg, rgba(10,14,22,.72), rgba(10,14,22,.20));
+      border-bottom: 1px solid var(--line2);
+    }
+
+    @media (prefers-color-scheme: light){
+      header{
+        background: linear-gradient(180deg, rgba(246,247,251,.85), rgba(246,247,251,.35));
+      }
+    }
+
+    .brand{
+      display:flex; align-items:center; gap:12px;
+    }
+
+    .mark{
+      width:38px;height:38px;border-radius: 14px;
+      background:
+        radial-gradient(14px 14px at 30% 35%, rgba(255,255,255,.55), transparent 55%),
+        linear-gradient(135deg, rgba(109,240,255,.95), rgba(155,123,255,.90) 45%, rgba(255,181,109,.90));
+      box-shadow: 0 10px 26px rgba(0,0,0,.25);
+      position:relative;
+      overflow:hidden;
+    }
+    .mark::after{
+      content:"";
+      position:absolute;
+      inset:-60% -60%;
+      background: conic-gradient(from 0deg, transparent 0 40%, rgba(255,255,255,.22) 40% 60%, transparent 60% 100%);
+      animation: spin 6s linear infinite;
+      opacity:.45;
+    }
+    @keyframes spin { to { transform: rotate(360deg);} }
+
+    .brand h1{
+      margin:0;
+      font-size: 15px;
+      letter-spacing:.16em;
+      text-transform: uppercase;
+      font-weight: 750;
+    }
+    .brand .sub{
+      font-size:12px;
+      color: var(--muted2);
+      margin-top:2px;
+    }
+
+    .hdr-actions{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+
+    .chip{
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+      color: var(--muted);
+      padding: 8px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      display:flex;
+      align-items:center;
+      gap:8px;
+      user-select:none;
+    }
+    .chip b{ color: var(--ink); font-weight: 700; }
+
+    .btn{
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.04));
+      color: var(--ink);
+      padding: 10px 12px;
+      border-radius: 14px;
+      font-size: 13px;
+      cursor:pointer;
+      box-shadow: var(--shadow2);
+      transition: transform .18s var(--ease), border-color .18s var(--ease), background .18s var(--ease);
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+    }
+    .btn:hover{ transform: translateY(-1px); border-color: rgba(255,255,255,.18); }
+    .btn:active{ transform: translateY(1px) scale(.99); }
+    .btn:focus-visible{ outline:none; box-shadow: var(--shadow2), var(--focus); }
+    .btn.primary{
+      border-color: rgba(109,240,255,.35);
+      background: linear-gradient(135deg, rgba(109,240,255,.18), rgba(155,123,255,.16) 55%, rgba(255,181,109,.14));
+    }
+    .btn.danger{ border-color: rgba(255,95,122,.35); background: linear-gradient(180deg, rgba(255,95,122,.14), rgba(255,255,255,.04)); }
+    .btn.ghost{ background: transparent; box-shadow:none; }
+
+    .icon{ width:16px; height:16px; display:inline-block; }
+
+    main{ padding-top: 18px; }
+
+    .hero{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 18px;
+      align-items:stretch;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 980px){
+      .hero{ grid-template-columns: 1fr; }
+    }
+
+    .panel{
+      border: 1px solid var(--line2);
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.035));
+      border-radius: var(--r28);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+
+    .panel::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(700px 220px at 15% 10%, rgba(109,240,255,.12), transparent 60%),
+        radial-gradient(700px 240px at 90% 20%, rgba(255,181,109,.10), transparent 58%),
+        radial-gradient(800px 260px at 35% 95%, rgba(155,123,255,.10), transparent 62%);
+      pointer-events:none;
+    }
+
+    .panel-header{
+      padding: 22px 22px 14px;
+      border-bottom: 1px solid var(--line2);
+      position:relative;
+    }
+
+    .kicker{
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing:.12em;
+      color: var(--muted2);
+      text-transform: uppercase;
+    }
+
+    .headline{
+      margin: 10px 0 8px;
+      font-size: 44px;
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      font-weight: 820;
+    }
+
+    @media (max-width: 600px){
+      .headline{ font-size: 34px; }
+    }
+
+    .lede{ margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; max-width: 58ch; }
+
+    .hero-actions{ display:flex; gap:12px; flex-wrap:wrap; margin-top: 16px; }
+
+    .hero-right{
+      display:flex;
+      flex-direction:column;
+      gap: 14px;
+    }
+
+    .metric{
+      padding: 18px 18px;
+      display:flex;
+      gap: 14px;
+      align-items:center;
+      border-bottom: 1px solid var(--line2);
+    }
+
+    .ring{
+      width: 54px; height: 54px; border-radius: 999px;
+      background: conic-gradient(from 225deg, rgba(109,240,255,.9) var(--p,0%), rgba(255,255,255,.08) 0);
+      display:grid; place-items:center;
+      border: 1px solid var(--line2);
+      box-shadow: inset 0 0 0 10px rgba(0,0,0,.12);
+    }
+
+    @media (prefers-color-scheme: light){
+      .ring{ box-shadow: inset 0 0 0 10px rgba(10,16,32,.06);} 
+    }
+
+    .ring span{
+      width: 38px; height: 38px; border-radius: 999px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid var(--line2);
+      display:grid; place-items:center;
+      font-weight: 800;
+      font-size: 12px;
+    }
+
+    .metric .meta{ display:flex; flex-direction:column; gap:4px; }
+    .metric .meta b{ font-size: 13px; }
+    .metric .meta small{ color: var(--muted2); line-height: 1.35; }
+
+    .mini{
+      padding: 18px;
+    }
+
+    .mini .pillrow{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+
+    .pill{
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line2);
+      background: rgba(255,255,255,.05);
+      font-size: 12px;
+      color: var(--muted);
+      user-select:none;
+    }
+
+    /* App section */
+    .app{
+      margin-top: 18px;
+      display:grid;
+      grid-template-columns: 1fr 380px;
+      gap: 18px;
+    }
+
+    @media (max-width: 1060px){
+      .app{ grid-template-columns: 1fr; }
+    }
+
+    .deck{
+      padding: 18px;
+    }
+
+    .deck-top{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-end;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .deck-top h2{ margin:0; font-size: 18px; letter-spacing:-0.01em; }
+    .deck-top p{ margin:0; color: var(--muted2); font-size: 12.5px; line-height: 1.45; }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 980px){
+      .grid{ grid-template-columns: repeat(2, minmax(0,1fr)); }
+    }
+    @media (max-width: 620px){
+      .grid{ grid-template-columns: 1fr; }
+    }
+
+    .card{
+      position:relative;
+      border: 1px solid var(--line2);
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+      border-radius: 20px;
+      padding: 14px 14px 12px;
+      overflow:hidden;
+      cursor:pointer;
+      transform-style: preserve-3d;
+      transition: transform .18s var(--ease), border-color .18s var(--ease);
+      min-height: 142px;
+    }
+
+    .card:hover{ border-color: rgba(255,255,255,.18); }
+    .card:focus-visible{ outline:none; box-shadow: var(--focus); }
+
+    .card::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background:
+        radial-gradient(400px 220px at 10% 20%, rgba(109,240,255,.16), transparent 60%),
+        radial-gradient(380px 240px at 90% 35%, rgba(255,181,109,.12), transparent 60%),
+        radial-gradient(420px 280px at 30% 115%, rgba(155,123,255,.14), transparent 62%);
+      opacity:.55;
+      pointer-events:none;
+      transform: translateZ(-1px);
+    }
+
+    .card .top{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap: 10px;
+      position:relative;
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      font-size: 11px;
+      color: var(--muted);
+      padding: 6px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--line2);
+      background: rgba(255,255,255,.05);
+      user-select:none;
+      max-width: 100%;
+    }
+
+    .badge .dot{ width:7px; height:7px; border-radius:999px; background: var(--accentA); box-shadow: 0 0 0 3px rgba(109,240,255,.12); }
+    .badge.warn .dot{ background: var(--warn); box-shadow: 0 0 0 3px rgba(255,211,109,.14); }
+    .badge.ok .dot{ background: var(--ok); box-shadow: 0 0 0 3px rgba(104,247,184,.14); }
+    .badge.bad .dot{ background: var(--bad); box-shadow: 0 0 0 3px rgba(255,95,122,.14); }
+
+    .card h3{
+      margin: 10px 0 6px;
+      font-size: 16px;
+      letter-spacing:-0.02em;
+      font-weight: 800;
+      position:relative;
+    }
+
+    .card p{
+      margin:0;
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.55;
+      max-width: 48ch;
+    }
+
+    .card .bottom{
+      margin-top: 12px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 10px;
+      position:relative;
+    }
+
+    .count{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+    }
+
+    .miniRing{
+      width: 34px; height: 34px; border-radius: 999px;
+      border: 1px solid var(--line2);
+      background: conic-gradient(from 225deg, rgba(155,123,255,.92) var(--p,0%), rgba(255,255,255,.08) 0);
+      display:grid; place-items:center;
+    }
+    .miniRing i{
+      width: 24px; height: 24px; border-radius: 999px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid var(--line2);
+      display:block;
+    }
+
+    .timeleft{ font-family: var(--mono); font-size: 12px; color: var(--muted2); }
+
+    .ctaLine{
+      font-size: 12px;
+      color: var(--muted2);
+      display:flex;
+      align-items:center;
+      gap:6px;
+      user-select:none;
+    }
+
+    /* Side panel */
+    .side{
+      padding: 18px;
+      display:flex;
+      flex-direction:column;
+      gap: 12px;
+    }
+
+    .side h2{ margin:0; font-size: 16px; }
+    .side p{ margin:0; color: var(--muted); font-size: 12.5px; line-height:1.6; }
+
+    .stat{
+      border: 1px solid var(--line2);
+      background: rgba(255,255,255,.04);
+      border-radius: 18px;
+      padding: 14px;
+      position:relative;
+      overflow:hidden;
+    }
+    .stat::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background: radial-gradient(420px 260px at 10% 10%, rgba(109,240,255,.10), transparent 60%);
+      opacity:.75;
+      pointer-events:none;
+    }
+
+    .row{ display:flex; align-items:center; justify-content:space-between; gap:12px; position:relative; }
+    .row b{ font-size: 13px; }
+    .row small{ color: var(--muted2); font-family: var(--mono); }
+
+    .bar{
+      margin-top: 12px;
+      height: 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line2);
+      background: rgba(255,255,255,.05);
+      overflow:hidden;
+      position:relative;
+    }
+    .bar > span{
+      display:block;
+      height:100%;
+      width: var(--w, 0%);
+      background: linear-gradient(90deg, rgba(109,240,255,.85), rgba(155,123,255,.85), rgba(255,181,109,.85));
+      border-radius: 999px;
+      transition: width .45s var(--ease2);
+    }
+
+    .side .btn{ width:100%; justify-content:center; }
+
+    /* Modal */
+    .backdrop{
+      position:fixed;
+      inset:0;
+      background: rgba(0,0,0,.55);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding: 18px;
+      z-index: 50;
+    }
+    .backdrop.open{ display:flex; }
+
+    .modal{
+      width:min(980px, 100%);
+      border-radius: 26px;
+      border: 1px solid var(--line2);
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.035));
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+
+    .modal::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background:
+        radial-gradient(800px 300px at 12% 10%, rgba(109,240,255,.12), transparent 60%),
+        radial-gradient(800px 300px at 90% 18%, rgba(255,181,109,.10), transparent 62%),
+        radial-gradient(900px 340px at 35% 110%, rgba(155,123,255,.12), transparent 62%);
+      pointer-events:none;
+      opacity:.9;
+    }
+
+    .modal-head{
+      padding: 16px 16px 12px;
+      border-bottom: 1px solid var(--line2);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 10px;
+      position:relative;
+    }
+
+    .modal-head .title{
+      display:flex;
+      flex-direction:column;
+      gap:2px;
+    }
+
+    .modal-head .title b{ font-size: 14px; letter-spacing:-0.01em; }
+    .modal-head .title small{ font-size: 12px; color: var(--muted2); }
+
+    .modal-body{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      min-height: 520px;
+      position:relative;
+    }
+
+    @media (max-width: 900px){
+      .modal-body{ grid-template-columns: 1fr; }
+    }
+
+    .pane{
+      padding: 16px;
+      position:relative;
+    }
+
+    .pane + .pane{ border-left: 1px solid var(--line2); }
+    @media (max-width: 900px){
+      .pane + .pane{ border-left: none; border-top: 1px solid var(--line2); }
+    }
+
+    .form{
+      display:flex;
+      flex-direction:column;
+      gap: 12px;
+    }
+
+    label{
+      display:flex;
+      flex-direction:column;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted2);
+    }
+
+    input[type="text"], input[type="url"], input[type="date"], textarea{
+      width: 100%;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--line2);
+      background: rgba(255,255,255,.04);
+      color: var(--ink);
+      outline:none;
+      transition: border-color .18s var(--ease), box-shadow .18s var(--ease);
+      font-size: 13px;
+    }
+
+    textarea{ min-height: 150px; resize: vertical; line-height: 1.65; }
+
+    input:focus, textarea:focus{ box-shadow: var(--focus); border-color: rgba(109,240,255,.30); }
+
+    .row2{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 520px){ .row2{ grid-template-columns: 1fr; } }
+
+    .hint{ font-size: 12px; color: var(--muted); line-height:1.5; }
+
+    .seg{
+      display:flex;
+      gap: 8px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+
+    .toggle{
+      display:inline-flex;
+      align-items:center;
+      gap: 10px;
+      border: 1px solid var(--line2);
+      background: rgba(255,255,255,.04);
+      padding: 10px 12px;
+      border-radius: 14px;
+      user-select:none;
+      cursor:pointer;
+      transition: transform .18s var(--ease);
+    }
+    .toggle:active{ transform: scale(.99); }
+
+    .switch{
+      width: 42px; height: 24px;
+      border-radius: 999px;
+      border: 1px solid var(--line2);
+      position:relative;
+      background: rgba(255,255,255,.05);
+      overflow:hidden;
+    }
+    .switch::after{
+      content:"";
+      position:absolute;
+      top: 2px;
+      left: 2px;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255,255,255,.75), rgba(255,255,255,.25));
+      box-shadow: 0 10px 18px rgba(0,0,0,.25);
+      transition: transform .25s var(--ease);
+    }
+    .toggle[data-on="true"] .switch{
+      border-color: rgba(104,247,184,.25);
+      background: linear-gradient(90deg, rgba(104,247,184,.20), rgba(109,240,255,.12));
+    }
+    .toggle[data-on="true"] .switch::after{ transform: translateX(18px); }
+
+    /* Long press lock */
+    .lockbox{
+      border: 1px solid var(--line2);
+      background: rgba(255,255,255,.04);
+      border-radius: 22px;
+      padding: 14px;
+      display:flex;
+      gap: 12px;
+      align-items:center;
+      justify-content:space-between;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .lockbox::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background: radial-gradient(500px 240px at 10% 10%, rgba(109,240,255,.10), transparent 60%);
+      pointer-events:none;
+      opacity:.9;
+    }
+
+    .locktext{ display:flex; flex-direction:column; gap:3px; position:relative; }
+    .locktext b{ font-size: 13px; }
+    .locktext small{ color: var(--muted2); font-size: 12px; }
+
+    .hold{
+      position:relative;
+      width: 140px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1px solid rgba(109,240,255,.28);
+      background: linear-gradient(135deg, rgba(109,240,255,.12), rgba(155,123,255,.10));
+      display:grid;
+      place-items:center;
+      overflow:hidden;
+      cursor:pointer;
+      user-select:none;
+      outline:none;
+      box-shadow: var(--shadow2);
+    }
+
+    .hold span{ font-size: 12.5px; font-weight: 800; letter-spacing:.02em; position:relative; }
+
+    .hold .prog{
+      position:absolute;
+      inset:0;
+      background: linear-gradient(90deg, rgba(109,240,255,.40), rgba(155,123,255,.30), rgba(255,181,109,.28));
+      transform: translateX(-100%);
+      transition: transform .12s linear;
+      opacity:.9;
+    }
+
+    .hold[data-holding="true"]{ border-color: rgba(109,240,255,.42); }
+
+    /* Preview */
+    .previewWrap{
+      height: 100%;
+      display:flex;
+      flex-direction:column;
+      gap: 12px;
+    }
+
+    .capsulePreview{
+      flex: 1;
+      border: 1px solid var(--line2);
+      background:
+        radial-gradient(700px 300px at 20% 15%, rgba(255,255,255,.08), transparent 55%),
+        linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border-radius: 22px;
+      padding: 18px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .capsulePreview::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background:
+        radial-gradient(600px 260px at 90% 20%, rgba(255,181,109,.10), transparent 62%),
+        radial-gradient(700px 260px at 20% 110%, rgba(155,123,255,.12), transparent 62%);
+      pointer-events:none;
+      opacity:.95;
+    }
+
+    .seal{
+      position:absolute;
+      top: 14px; right: 14px;
+      width: 58px; height: 58px;
+      border-radius: 999px;
+      border: 1px solid var(--line2);
+      background: rgba(255,255,255,.04);
+      display:grid;
+      place-items:center;
+      transform: rotate(-10deg);
+    }
+
+    .seal svg{ opacity:.85; }
+
+    .letter{
+      position:relative;
+      margin-top: 8px;
+      padding-right: 64px;
+    }
+
+    .letter h3{
+      margin: 0 0 8px;
+      font-size: 16px;
+      letter-spacing:-0.02em;
+      font-weight: 860;
+    }
+
+    .letter .meta{
+      display:flex;
+      gap: 10px;
+      flex-wrap:wrap;
+      color: var(--muted2);
+      font-family: var(--mono);
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+
+    .paper{
+      border-radius: 18px;
+      border: 1px solid var(--line2);
+      background:
+        radial-gradient(900px 300px at 50% -20%, rgba(255,255,255,.08), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      padding: 14px;
+      line-height: 1.8;
+      color: rgba(233,236,244,.94);
+      font-family: var(--serif);
+      font-size: 14px;
+      position:relative;
+    }
+
+    @media (prefers-color-scheme: light){
+      .paper{ color: rgba(10,16,32,.92); }
+    }
+
+    .paper .criteria{
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--line);
+      font-family: var(--sans);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .paper .criteria b{ color: var(--ink); }
+
+    /* Detail / Reveal */
+    .detail{
+      display:none;
+      margin-top: 16px;
+    }
+
+    .detail.open{ display:block; }
+
+    .detailGrid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 12px;
+      padding: 18px;
+    }
+
+    @media (max-width: 980px){
+      .detailGrid{ grid-template-columns: 1fr; }
+    }
+
+    .sheet{
+      border: 1px solid var(--line2);
+      background: rgba(255,255,255,.04);
+      border-radius: 22px;
+      padding: 16px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .sheet::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background: radial-gradient(650px 260px at 12% 10%, rgba(109,240,255,.10), transparent 60%);
+      pointer-events:none;
+      opacity:.9;
+    }
+
+    .sheet h3{ margin: 0 0 8px; font-size: 15px; letter-spacing:-0.01em; position:relative; }
+    .sheet p{ margin: 0; color: var(--muted); font-size: 12.5px; line-height:1.65; position:relative; }
+
+    .timeline{ margin-top: 12px; display:flex; flex-direction:column; gap:10px; }
+
+    .note{
+      border: 1px solid var(--line2);
+      border-radius: 18px;
+      padding: 12px;
+      background: rgba(255,255,255,.04);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .note::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background: radial-gradient(520px 220px at 90% 15%, rgba(155,123,255,.10), transparent 60%);
+      pointer-events:none;
+      opacity:.85;
+    }
+
+    .note .t{ font-family: var(--mono); font-size: 11px; color: var(--muted2); position:relative; }
+    .note .c{ margin-top: 6px; color: var(--ink); font-size: 13px; line-height: 1.65; position:relative; }
+
+    .revealStage{
+      border: 1px solid var(--line2);
+      border-radius: 22px;
+      background: rgba(255,255,255,.04);
+      padding: 16px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .revealStage::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background:
+        radial-gradient(700px 280px at 10% 10%, rgba(255,181,109,.10), transparent 60%),
+        radial-gradient(700px 280px at 90% 25%, rgba(109,240,255,.10), transparent 62%);
+      pointer-events:none;
+      opacity:.92;
+    }
+
+    .revealTop{ display:flex; align-items:flex-start; justify-content:space-between; gap:10px; position:relative; }
+    .revealTop b{ font-size: 14px; }
+    .revealTop small{ color: var(--muted2); display:block; margin-top: 3px; }
+
+    .vault{
+      margin-top: 14px;
+      border-radius: 18px;
+      border: 1px solid var(--line2);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      padding: 14px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .vaultInner{
+      height: 150px;
+      border-radius: 16px;
+      border: 1px solid var(--line2);
+      background:
+        radial-gradient(900px 260px at 50% -10%, rgba(255,255,255,.08), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      position:relative;
+      display:grid;
+      place-items:center;
+      overflow:hidden;
+      transform: translateZ(0);
+    }
+
+    .vaultDoor{
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(800px 260px at 15% 15%, rgba(109,240,255,.10), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: 16px;
+      transform-origin: left center;
+      transform: perspective(900px) rotateY(0deg);
+      transition: transform .9s var(--ease2);
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,.18);
+    }
+
+    .vaultDoor.open{ transform: perspective(900px) rotateY(-78deg); }
+
+    .vaultLock{
+      width: 60px; height: 60px;
+      border-radius: 16px;
+      border: 1px solid var(--line2);
+      background: rgba(255,255,255,.05);
+      display:grid;
+      place-items:center;
+      position:absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      box-shadow: 0 14px 26px rgba(0,0,0,.24);
+    }
+
+    .revealPaper{
+      width: calc(100% - 40px);
+      max-width: 520px;
+      border-radius: 18px;
+      border: 1px solid var(--line2);
+      background:
+        radial-gradient(900px 260px at 50% -10%, rgba(255,255,255,.09), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      padding: 14px;
+      position:relative;
+      transform: translateY(6px) scale(.98);
+      opacity: 0;
+      filter: blur(6px);
+      transition: opacity .6s var(--ease2), transform .8s var(--ease2), filter .8s var(--ease2);
+    }
+
+    .revealPaper.show{ opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+
+    .revealPaper .hdr{
+      display:flex;
+      justify-content:space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      align-items:flex-start;
+    }
+
+    .revealPaper .hdr b{ font-size: 14px; }
+    .revealPaper .hdr small{ font-family: var(--mono); color: var(--muted2); }
+
+    .revealPaper .body{
+      border-top: 1px dashed var(--line);
+      padding-top: 10px;
+      line-height: 1.8;
+      font-family: var(--serif);
+      font-size: 14px;
+    }
+
+    .revealPaper .body .tw{
+      white-space: pre-wrap;
+    }
+
+    .revealPaper .body .cursor{
+      display:inline-block;
+      width: 8px;
+      height: 16px;
+      border-radius: 3px;
+      background: rgba(109,240,255,.7);
+      margin-left: 2px;
+      transform: translateY(2px);
+      animation: blink 1s steps(2) infinite;
+    }
+
+    @keyframes blink{ 50%{ opacity:.12; } }
+
+    .stack{ display:flex; flex-direction:column; gap:10px; }
+
+    .hr{
+      height:1px;
+      background: var(--line2);
+      margin: 10px 0;
+    }
+
+    .toast{
+      position: fixed;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%) translateY(20px);
+      opacity: 0;
+      pointer-events:none;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--line2);
+      background: rgba(10,14,22,.65);
+      color: rgba(233,236,244,.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: var(--shadow2);
+      transition: transform .25s var(--ease2), opacity .25s var(--ease2);
+      z-index: 60;
+      font-size: 12.5px;
+      display:flex;
+      align-items:center;
+      gap: 10px;
+    }
+
+    @media (prefers-color-scheme: light){
+      .toast{ background: rgba(246,247,251,.75); color: rgba(10,16,32,.92);} 
+    }
+
+    .toast.show{ opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Confetti */
+    .confetti{ position: fixed; inset:0; pointer-events:none; z-index: 65; display:none; }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      *{ animation: none !important; transition: none !important; }
+      .card{ transform:none !important; }
+      .vaultDoor{ transform:none !important; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+  <div class="wrap">
+    <header>
+      <div class="brand" role="banner">
+        <div class="mark" aria-hidden="true"></div>
+        <div>
+          <h1>TimeCapsule</h1>
+          <div class="sub">锁定承诺 · 到期揭晓 · 不允许自欺</div>
+        </div>
+      </div>
+      <div class="hdr-actions">
+        <div class="chip" title="原型数据保存在本地 localStorage">
+          <span style="opacity:.75">本地</span>
+          <b id="chipCount">0</b>
+          <span style="opacity:.75">枚胶囊</span>
+        </div>
+        <button class="btn ghost" id="btnSeed" type="button" title="填充一组 demo 胶囊">⚡ Demo</button>
+        <button class="btn" id="btnReset" type="button" title="清空本地数据">重置</button>
+        <button class="btn primary" id="btnNew" type="button">+ 新建承诺</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-label="产品概览">
+        <div class="panel">
+          <div class="panel-header">
+            <div class="kicker">Uneditable · Unavoidable · Unforgettable</div>
+            <div class="headline">把计划写成“未来揭晓”的承诺。</div>
+            <p class="lede">你可以不完美，但不能反复改口。写下目标、锁定、等待到期那一天——打开时，面对真正的自己。</p>
+            <div class="hero-actions">
+              <button class="btn primary" id="btnHeroCreate" type="button">开始写一封承诺信</button>
+              <button class="btn" id="btnHeroTour" type="button">体验揭晓效果</button>
+              <button class="btn" id="btnHeroFast" type="button" title="创建一个 2 分钟后到期的胶囊">快速到期测试</button>
+            </div>
+          </div>
+          <div class="metric">
+            <div class="ring" id="ringConsistency" style="--p:0%"><span id="ringPct">0%</span></div>
+            <div class="meta">
+              <b>自我一致性</b>
+              <small>不是鸡汤。是历史记录：你对自己说过什么，你有没有做到。</small>
+            </div>
+          </div>
+          <div class="mini">
+            <div class="kicker">机制</div>
+            <div class="pillrow">
+              <div class="pill">原文不可编辑</div>
+              <div class="pill">只允许追加附言</div>
+              <div class="pill">到期揭晓验收</div>
+              <div class="pill">破约需冷静期</div>
+              <div class="pill">可选监督与证据</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="panel">
+            <div class="panel-header" style="padding-bottom:16px;">
+              <div class="kicker">今日</div>
+              <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:12px;">
+                <div>
+                  <div style="font-size:28px; font-weight:860; letter-spacing:-0.03em;">到期列表</div>
+                  <div class="sub" id="todayLabel"></div>
+                </div>
+                <button class="btn" id="btnDueNow" type="button" title="跳转到最近到期的胶囊">最近到期</button>
+              </div>
+            </div>
+            <div class="deck" style="padding-top:12px;">
+              <div class="stack" id="dueStack"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="app" aria-label="主应用区域">
+        <div class="panel">
+          <div class="deck">
+            <div class="deck-top">
+              <div>
+                <h2>你的胶囊（Capsule Deck）</h2>
+                <p>悬停卡片会“呼吸”、跟随鼠标轻微倾斜。点开进入详情，追加附言或到期揭晓。</p>
+              </div>
+              <div style="display:flex; gap:10px; align-items:center;">
+                <div class="chip" title="快速过滤">
+                  <span style="opacity:.75">筛选</span>
+                  <b id="chipFilter">全部</b>
+                </div>
+                <button class="btn" id="btnFilter" type="button">切换筛选</button>
+              </div>
+            </div>
+
+            <div class="grid" id="grid"></div>
+
+            <div class="detail" id="detail">
+              <div class="detailGrid">
+                <div class="sheet" id="sheetLeft">
+                  <h3 id="dTitle">—</h3>
+                  <p id="dSub">—</p>
+                  <div class="hr"></div>
+                  <div class="timeline" id="dTimeline"></div>
+                  <div class="hr"></div>
+
+                  <div class="row2">
+                    <label>
+                      追加附言（不会改动原文）
+                      <textarea id="dAddendum" placeholder="例如：今天遇到什么阻碍？做了哪些调整？" maxlength="900"></textarea>
+                      <div class="hint">附言会带时间戳，并显示在时间轴里。</div>
+                    </label>
+                    <div class="stack">
+                      <div class="revealStage" id="dRevealStage">
+                        <div class="revealTop">
+                          <div>
+                            <b>到期揭晓</b>
+                            <small id="dRevealHint">—</small>
+                          </div>
+                          <button class="btn primary" id="btnOpen" type="button">打开</button>
+                        </div>
+                        <div class="vault">
+                          <div class="vaultInner" id="vaultInner">
+                            <div class="vaultDoor" id="vaultDoor"></div>
+                            <div class="vaultLock" aria-hidden="true">
+                              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M7 11V8a5 5 0 0 1 10 0v3" stroke="currentColor" stroke-width="1.8" opacity=".85"/>
+                                <path d="M7 11h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.8"/>
+                                <path d="M12 14v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                              </svg>
+                            </div>
+                            <div class="revealPaper" id="revealPaper" aria-live="polite">
+                              <div class="hdr">
+                                <div>
+                                  <b id="rpTitle">—</b>
+                                  <div style="margin-top:4px; color: var(--muted2); font-size:12px;">写给未来的你</div>
+                                </div>
+                                <div style="text-align:right;">
+                                  <small id="rpStamp">—</small>
+                                </div>
+                              </div>
+                              <div class="body">
+                                <div class="tw" id="rpText"></div><span class="cursor" id="rpCursor" aria-hidden="true"></span>
+                                <div class="hr"></div>
+                                <div style="font-family: var(--sans); font-size:12.5px; color: var(--muted);">
+                                  <b style="color:var(--ink)">成功标准：</b> <span id="rpCriteria"></span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div style="display:flex; gap:10px; margin-top: 12px; flex-wrap:wrap; position:relative;">
+                            <button class="btn" id="btnSaveAddendum" type="button">保存附言</button>
+                            <button class="btn" id="btnMarkDone" type="button">标记完成</button>
+                            <button class="btn" id="btnMarkFail" type="button">标记未完成</button>
+                            <button class="btn danger" id="btnBreak" type="button">破约（冷静期）</button>
+                          </div>
+                          <div class="hint" style="margin-top: 8px; position:relative;">提示：未到期也可以打开“预览锁盒”，但原文只有到期才会完整揭晓（此原型会在到期时自动解锁）。</div>
+                        </div>
+                      </div>
+
+                      <div class="sheet">
+                        <h3>验收记录</h3>
+                        <p id="dOutcome">暂无。到期后标记完成/未完成，形成你的自我一致性档案。</p>
+                        <div class="hr"></div>
+                        <label>
+                          证据链接（可选）
+                          <input id="dEvidence" type="url" placeholder="https://..." />
+                        </label>
+                        <label>
+                          复盘一句话
+                          <input id="dNote" type="text" placeholder="最关键的因素是什么？" maxlength="80" />
+                        </label>
+                        <button class="btn" id="btnSaveOutcome" type="button">保存验收</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="sheet">
+                  <h3>原文摘要</h3>
+                  <p style="margin-bottom:10px;">原文被锁定后不可编辑。你只能追加附言。这就是“不可自欺”的核心。</p>
+                  <div class="paper" id="dPaper">
+                    <div id="dPaperText">—</div>
+                    <div class="criteria"><b>标准：</b> <span id="dPaperCriteria">—</span></div>
+                  </div>
+                  <div class="hr"></div>
+                  <div class="kicker">操作提示</div>
+                  <p style="margin-top:6px;">• 按 <span style="font-family:var(--mono)">Esc</span> 可收起详情；<br/>• 卡片可键盘聚焦（Tab）并回车打开；<br/>• “破约”不会删除历史，而是留下带原因的记录。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="panel">
+          <div class="side">
+            <h2>控制台</h2>
+            <p>这是一个<strong>重前端</strong>的交互原型：动态背景、锁定仪式、揭晓动画、时间轴、完成/未完成档案。</p>
+
+            <div class="stat">
+              <div class="row"><b>完成率</b><small id="sRate">0/0</small></div>
+              <div class="bar"><span id="sBar" style="--w:0%"></span></div>
+            </div>
+
+            <div class="stat">
+              <div class="row"><b>即将到期</b><small id="sSoon">0</small></div>
+              <div class="hint" style="margin-top:8px;">到期并不是惩罚，它是“揭晓”。你会看到过去的你到底承诺了什么。</div>
+            </div>
+
+            <button class="btn primary" id="btnNew2" type="button">+ 新建承诺</button>
+            <button class="btn" id="btnExport" type="button">导出 JSON</button>
+            <button class="btn" id="btnImport" type="button">导入 JSON</button>
+
+            <div class="hint">原型提示：导入会覆盖本地数据。导出用于你后续接后端时对齐数据模型。</div>
+          </div>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <!-- Create Modal -->
+  <div class="backdrop" id="backdrop" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="modal" role="document">
+      <div class="modal-head">
+        <div class="title">
+          <b id="mTitle">新建承诺胶囊</b>
+          <small>写一次，锁一次。之后只能追加附言。</small>
+        </div>
+        <button class="btn" id="btnClose" type="button" aria-label="关闭">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="pane">
+          <div class="form">
+            <label>
+              标题
+              <input id="fTitle" type="text" placeholder="例如：坚持 30 天英语精读" maxlength="40" />
+            </label>
+
+            <div class="row2">
+              <label>
+                到期日
+                <input id="fDue" type="date" />
+              </label>
+              <label>
+                快速设定（天）
+                <input id="fDays" type="text" inputmode="numeric" placeholder="例如：30" />
+              </label>
+            </div>
+
+            <label>
+              承诺信（写给未来的自己）
+              <textarea id="fLetter" placeholder="写得具体一点：你要做什么？为什么？最难的时候你希望未来的自己怎么做？" maxlength="2400"></textarea>
+            </label>
+
+            <label>
+              成功标准（验收用）
+              <input id="fCriteria" type="text" placeholder="例如：完成 30 篇文章精读并记录词汇" maxlength="120" />
+            </label>
+
+            <div class="seg">
+              <div class="toggle" id="tEvidence" data-on="true" role="switch" aria-checked="true" tabindex="0">
+                <div class="switch" aria-hidden="true"></div>
+                <div>
+                  <div style="font-size:13px; color:var(--ink); font-weight:780;">证据模式</div>
+                  <div style="font-size:12px; color:var(--muted2);">到期验收可附链接/截图</div>
+                </div>
+              </div>
+              <div class="toggle" id="tCooling" data-on="true" role="switch" aria-checked="true" tabindex="0">
+                <div class="switch" aria-hidden="true"></div>
+                <div>
+                  <div style="font-size:13px; color:var(--ink); font-weight:780;">破约冷静期</div>
+                  <div style="font-size:12px; color:var(--muted2);">避免冲动改计划</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lockbox">
+              <div class="locktext">
+                <b>锁定仪式：按住 1.3 秒</b>
+                <small>完成后即写入历史：不可编辑，仅可追加附言。</small>
+              </div>
+              <button class="hold" id="btnHold" type="button" aria-label="按住锁定" title="按住锁定">
+                <div class="prog" id="holdProg"></div>
+                <span>按住锁定</span>
+              </button>
+            </div>
+
+            <div class="hint">提示：这是 UI 原型。真实产品可用加密/签名把原文“不可篡改”做到服务端。</div>
+          </div>
+        </div>
+
+        <div class="pane">
+          <div class="previewWrap">
+            <div class="kicker">实时预览</div>
+            <div class="capsulePreview" id="preview">
+              <div class="seal" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 2l2.2 6.2L21 10l-5 4 1.7 6.3L12 17l-5.7 3.3L8 14l-5-4 6.8-1.8L12 2Z" stroke="currentColor" stroke-width="1.4" opacity=".8"/>
+                </svg>
+              </div>
+              <div class="letter">
+                <h3 id="pvTitle">（标题预览）</h3>
+                <div class="meta">
+                  <span id="pvDue">到期：—</span>
+                  <span id="pvHash">指纹：—</span>
+                </div>
+                <div class="paper" id="pvPaper">
+                  <div id="pvText">写下你真正想做到的事。锁定后，未来会揭晓。</div>
+                  <div class="criteria"><b>标准：</b> <span id="pvCriteria">—</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="hint">预览中的“指纹”会基于标题+到期日+原文生成，强调不可逆。</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+  <div class="toast" id="toast"><span>✓</span><span id="toastText">—</span></div>
+
+  <script>
+    // ----------------------------
+    // Utilities
+    // ----------------------------
+    const $ = (s, el=document) => el.querySelector(s);
+    const $$ = (s, el=document) => Array.from(el.querySelectorAll(s));
+
+    const now = () => new Date();
+    const pad2 = (n) => String(n).padStart(2,'0');
+    const fmtDate = (d) => {
+      const dt = (d instanceof Date) ? d : new Date(d);
+      return `${dt.getFullYear()}-${pad2(dt.getMonth()+1)}-${pad2(dt.getDate())}`;
+    };
+    const fmtTs = (ms) => {
+      const dt = new Date(ms);
+      return `${dt.getFullYear()}-${pad2(dt.getMonth()+1)}-${pad2(dt.getDate())} ${pad2(dt.getHours())}:${pad2(dt.getMinutes())}`;
+    };
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+    // Deterministic, tiny hash (not cryptographic — for UI fingerprint only)
+    function tinyHash(str){
+      let h = 2166136261;
+      for (let i=0;i<str.length;i++){
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h>>>0).toString(16).padStart(8,'0').toUpperCase();
+    }
+
+    function humanLeft(ms){
+      const s = Math.floor(ms/1000);
+      const sign = s < 0 ? -1 : 1;
+      const a = Math.abs(s);
+      const dd = Math.floor(a / 86400);
+      const hh = Math.floor((a % 86400) / 3600);
+      const mm = Math.floor((a % 3600) / 60);
+      const ss = a % 60;
+      if (dd > 0) return `${sign<0?'-':''}${dd}d ${hh}h`;
+      if (hh > 0) return `${sign<0?'-':''}${hh}h ${mm}m`;
+      return `${sign<0?'-':''}${mm}m ${ss}s`;
+    }
+
+    function toast(msg){
+      const t = $('#toast');
+      $('#toastText').textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toast._t);
+      toast._t = setTimeout(()=>t.classList.remove('show'), 2400);
+    }
+
+    // ----------------------------
+    // Data Model
+    // ----------------------------
+    const STORAGE_KEY = 'timecapsule_v1';
+
+    /**
+     * Capsule:
+     * {
+     *   id, title, letter, criteria,
+     *   dueAt (ms), lockedAt (ms),
+     *   options: { evidence:boolean, cooling:boolean },
+     *   addendums: [{ ts, text }],
+     *   status: 'active'|'revealed'|'completed'|'failed'|'broken',
+     *   outcome: { done:boolean|null, note:string, evidenceUrl:string },
+     *   break: { requestedAt, effectiveAt, reason } | null
+     * }
+     */
+
+    const store = {
+      capsules: [],
+      filter: 'all', // all | active | due | completed | broken
+      selectedId: null,
+    };
+
+    function load(){
+      try{
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (Array.isArray(data.capsules)) store.capsules = data.capsules;
+        if (data.filter) store.filter = data.filter;
+      }catch(e){
+        console.warn('load failed', e);
+      }
+    }
+
+    function save(){
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ capsules: store.capsules, filter: store.filter }));
+    }
+
+    function uid(){
+      return Math.random().toString(16).slice(2) + Date.now().toString(16);
+    }
+
+    function computeStatus(c){
+      const t = Date.now();
+      if (c.status === 'broken') return 'broken';
+      if (c.break && t >= c.break.effectiveAt) return 'broken';
+      if (c.outcome?.done === true) return 'completed';
+      if (c.outcome?.done === false) return 'failed';
+      if (t >= c.dueAt) return 'due';
+      return 'active';
+    }
+
+    function sortedCapsules(){
+      const arr = [...store.capsules];
+      arr.sort((a,b)=> (a.dueAt - b.dueAt));
+      return arr;
+    }
+
+    function filteredCapsules(){
+      const arr = sortedCapsules();
+      if (store.filter === 'all') return arr;
+      if (store.filter === 'active') return arr.filter(c => computeStatus(c)==='active');
+      if (store.filter === 'due') return arr.filter(c => computeStatus(c)==='due');
+      if (store.filter === 'completed') return arr.filter(c => ['completed','failed'].includes(computeStatus(c)));
+      if (store.filter === 'broken') return arr.filter(c => computeStatus(c)==='broken');
+      return arr;
+    }
+
+    function stats(){
+      const arr = store.capsules;
+      const done = arr.filter(c => c.outcome?.done === true).length;
+      const fail = arr.filter(c => c.outcome?.done === false).length;
+      const totalJudged = done + fail;
+      const soon = arr.filter(c => {
+        const s = computeStatus(c);
+        if (s === 'due') return true;
+        const left = c.dueAt - Date.now();
+        return left > 0 && left < 1000*60*60*24*3; // 3 days
+      }).length;
+      const pct = totalJudged ? Math.round(done/totalJudged*100) : 0;
+      return { done, fail, totalJudged, pct, soon };
+    }
+
+    // ----------------------------
+    // DOM refs
+    // ----------------------------
+    const gridEl = $('#grid');
+    const chipCount = $('#chipCount');
+    const chipFilter = $('#chipFilter');
+    const dueStack = $('#dueStack');
+    const todayLabel = $('#todayLabel');
+
+    const detailEl = $('#detail');
+    const dTitle = $('#dTitle');
+    const dSub = $('#dSub');
+    const dTimeline = $('#dTimeline');
+    const dPaperText = $('#dPaperText');
+    const dPaperCriteria = $('#dPaperCriteria');
+    const dRevealHint = $('#dRevealHint');
+    const dOutcome = $('#dOutcome');
+    const dEvidence = $('#dEvidence');
+    const dNote = $('#dNote');
+    const dAddendum = $('#dAddendum');
+
+    const vaultDoor = $('#vaultDoor');
+    const revealPaper = $('#revealPaper');
+    const rpTitle = $('#rpTitle');
+    const rpStamp = $('#rpStamp');
+    const rpText = $('#rpText');
+    const rpCriteria = $('#rpCriteria');
+    const rpCursor = $('#rpCursor');
+
+    const ringConsistency = $('#ringConsistency');
+    const ringPct = $('#ringPct');
+
+    const sRate = $('#sRate');
+    const sBar = $('#sBar');
+    const sSoon = $('#sSoon');
+
+    // Modal refs
+    const backdrop = $('#backdrop');
+    const btnClose = $('#btnClose');
+    const fTitle = $('#fTitle');
+    const fDue = $('#fDue');
+    const fDays = $('#fDays');
+    const fLetter = $('#fLetter');
+    const fCriteria = $('#fCriteria');
+    const tEvidence = $('#tEvidence');
+    const tCooling = $('#tCooling');
+    const btnHold = $('#btnHold');
+    const holdProg = $('#holdProg');
+
+    // Preview refs
+    const pvTitle = $('#pvTitle');
+    const pvDue = $('#pvDue');
+    const pvHash = $('#pvHash');
+    const pvText = $('#pvText');
+    const pvCriteria = $('#pvCriteria');
+
+    // ----------------------------
+    // Rendering
+    // ----------------------------
+    function render(){
+      chipCount.textContent = String(store.capsules.length);
+      chipFilter.textContent = ({all:'全部',active:'进行中',due:'到期',completed:'已验收',broken:'已破约'})[store.filter] || '全部';
+
+      // Today label
+      const n = new Date();
+      const weekdays = ['日','一','二','三','四','五','六'];
+      todayLabel.textContent = `${n.getFullYear()} 年 ${n.getMonth()+1} 月 ${n.getDate()} 日 · 周${weekdays[n.getDay()]}`;
+
+      // Stats
+      const st = stats();
+      sRate.textContent = `${st.done}/${st.totalJudged || 0}`;
+      sBar.style.setProperty('--w', `${st.totalJudged ? Math.round(st.done/(st.totalJudged)*100) : 0}%`);
+      sSoon.textContent = String(st.soon);
+
+      ringConsistency.style.setProperty('--p', `${st.pct}%`);
+      ringPct.textContent = `${st.pct}%`;
+
+      // Due stack (top 3 upcoming/due)
+      dueStack.innerHTML = '';
+      const dueList = sortedCapsules()
+        .filter(c => ['due','active'].includes(computeStatus(c)))
+        .slice(0, 3);
+
+      if (!dueList.length){
+        const empty = document.createElement('div');
+        empty.className = 'hint';
+        empty.textContent = '暂无胶囊。点“新建承诺”写下第一个。';
+        dueStack.appendChild(empty);
+      } else {
+        for (const c of dueList){
+          const s = computeStatus(c);
+          const left = c.dueAt - Date.now();
+          const item = document.createElement('div');
+          item.className = 'note';
+          item.tabIndex = 0;
+          item.role = 'button';
+          item.setAttribute('aria-label', `打开 ${c.title}`);
+          item.innerHTML = `
+            <div class="t">${s==='due' ? '已到期 · 需要揭晓' : `剩余 ${humanLeft(left)}`}</div>
+            <div class="c"><b>${escapeHtml(c.title)}</b> · ${escapeHtml(shorten(c.criteria||'—', 42))}</div>
+          `;
+          item.addEventListener('click', ()=>openDetail(c.id));
+          item.addEventListener('keydown', (e)=>{ if(e.key==='Enter') openDetail(c.id); });
+          dueStack.appendChild(item);
+        }
+      }
+
+      // Grid
+      gridEl.innerHTML = '';
+      const list = filteredCapsules();
+      if (!list.length){
+        const empty = document.createElement('div');
+        empty.className = 'hint';
+        empty.style.padding = '10px 4px 18px';
+        empty.innerHTML = `没有匹配的胶囊。<span style="color:var(--ink); font-weight:700;">试试切换筛选</span>，或创建一个新的承诺。`;
+        gridEl.appendChild(empty);
+      } else {
+        for (const c of list){
+          const status = computeStatus(c);
+          const badge = badgeFor(status, c);
+          const left = c.dueAt - Date.now();
+          const total = Math.max(1, c.dueAt - c.lockedAt);
+          const elapsed = clamp(1 - (left/total), 0, 1);
+          const p = Math.round(elapsed*100);
+
+          const card = document.createElement('div');
+          card.className = 'card';
+          card.tabIndex = 0;
+          card.setAttribute('data-id', c.id);
+          card.style.setProperty('--p', `${p}%`);
+
+          card.innerHTML = `
+            <div class="top">
+              <div class="badge ${badge.cls}"><span class="dot"></span><span>${badge.text}</span></div>
+              <div style="font-family:var(--mono); font-size:11px; color:var(--muted2);">#${escapeHtml(c.fingerprint.slice(0,6))}</div>
+            </div>
+            <h3>${escapeHtml(c.title)}</h3>
+            <p>${escapeHtml(shorten(c.letter, 88))}</p>
+            <div class="bottom">
+              <div class="count">
+                <div class="miniRing" style="--p:${p}%"><i aria-hidden="true"></i></div>
+                <div>
+                  <div class="timeleft">${status==='due' ? '到期 · 打开揭晓' : `剩余 ${humanLeft(left)}`}</div>
+                  <div class="ctaLine">点击进入 · 追加附言 / 验收</div>
+                </div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-family:var(--mono); font-size:11px; color:var(--muted2);">到期</div>
+                <div style="font-family:var(--mono); font-size:12px; color:var(--ink); font-weight:780;">${fmtDate(c.dueAt)}</div>
+              </div>
+            </div>
+          `;
+
+          attachTilt(card);
+          card.addEventListener('click', ()=>openDetail(c.id));
+          card.addEventListener('keydown', (e)=>{ if(e.key==='Enter') openDetail(c.id); });
+          gridEl.appendChild(card);
+        }
+      }
+
+      // Detail refresh if open
+      if (store.selectedId){
+        const sel = store.capsules.find(x=>x.id===store.selectedId);
+        if (!sel) {
+          closeDetail();
+        } else {
+          renderDetail(sel);
+        }
+      }
+
+      save();
+    }
+
+    function badgeFor(status, c){
+      if (status==='active') return { cls:'', text:'进行中' };
+      if (status==='due') return { cls:'warn', text:'已到期' };
+      if (status==='completed') return { cls:'ok', text:'完成' };
+      if (status==='failed') return { cls:'bad', text:'未完成' };
+      if (status==='broken') return { cls:'bad', text:'破约' };
+      return { cls:'', text:'—' };
+    }
+
+    function renderDetail(c){
+      detailEl.classList.add('open');
+      const status = computeStatus(c);
+      const left = c.dueAt - Date.now();
+
+      dTitle.textContent = c.title;
+      dSub.textContent = `${statusLabel(status)} · 锁定于 ${fmtTs(c.lockedAt)} · 到期 ${fmtDate(c.dueAt)} · ${status==='due' ? '现在可以揭晓' : `剩余 ${humanLeft(left)}`}`;
+
+      dPaperText.textContent = c.letter;
+      dPaperCriteria.textContent = c.criteria || '—';
+
+      // timeline
+      dTimeline.innerHTML = '';
+      const base = document.createElement('div');
+      base.className = 'note';
+      base.innerHTML = `
+        <div class="t">${fmtTs(c.lockedAt)} · 锁定原文（不可编辑）</div>
+        <div class="c">指纹：<span style="font-family:var(--mono)">#${escapeHtml(c.fingerprint)}</span></div>
+      `;
+      dTimeline.appendChild(base);
+
+      for (const a of (c.addendums||[])){
+        const n = document.createElement('div');
+        n.className = 'note';
+        n.innerHTML = `
+          <div class="t">${fmtTs(a.ts)} · 附言</div>
+          <div class="c">${escapeHtml(a.text)}</div>
+        `;
+        dTimeline.appendChild(n);
+      }
+
+      if (c.break){
+        const n = document.createElement('div');
+        n.className = 'note';
+        n.innerHTML = `
+          <div class="t">${fmtTs(c.break.requestedAt)} · 破约申请（${Date.now()>=c.break.effectiveAt?'已生效':'冷静期中'}）</div>
+          <div class="c">原因：${escapeHtml(c.break.reason)}<br/><span style="color:var(--muted2); font-family:var(--mono)">生效时间：${fmtTs(c.break.effectiveAt)}</span></div>
+        `;
+        dTimeline.appendChild(n);
+      }
+
+      // reveal
+      if (status==='due'){
+        dRevealHint.textContent = '到期已到。点击“打开”，揭晓当初的原文。';
+      } else {
+        dRevealHint.textContent = `未到期：${humanLeft(left)}。你可以预览锁盒，但全文会在到期后揭晓。`;
+      }
+
+      // outcome
+      const out = c.outcome || {done:null, note:'', evidenceUrl:''};
+      dEvidence.value = out.evidenceUrl || '';
+      dNote.value = out.note || '';
+      if (out.done === true){
+        dOutcome.innerHTML = `✅ <b>完成</b> · ${escapeHtml(out.note||'（未填写复盘）')} ${out.evidenceUrl?`<div class="hint" style="margin-top:6px;">证据：${escapeHtml(out.evidenceUrl)}</div>`:''}`;
+      } else if (out.done === false){
+        dOutcome.innerHTML = `⚠️ <b>未完成</b> · ${escapeHtml(out.note||'（未填写复盘）')} ${out.evidenceUrl?`<div class="hint" style="margin-top:6px;">证据/说明：${escapeHtml(out.evidenceUrl)}</div>`:''}`;
+      } else {
+        dOutcome.textContent = '暂无。到期后标记完成/未完成，形成你的自我一致性档案。';
+      }
+
+      // prepare reveal paper data
+      rpTitle.textContent = c.title;
+      rpStamp.textContent = `锁定：${fmtDate(c.lockedAt)}  ·  到期：${fmtDate(c.dueAt)}`;
+      rpCriteria.textContent = c.criteria || '—';
+
+      // reset reveal stage visuals
+      vaultDoor.classList.remove('open');
+      revealPaper.classList.remove('show');
+      rpText.textContent = '';
+      rpCursor.style.display = 'none';
+
+      // If due, allow full reveal; else partial preview
+      $('#btnOpen').disabled = (status==='broken');
+      $('#btnMarkDone').disabled = (status!=='due' && out.done==null); // allow marking when due, or if already judged
+      $('#btnMarkFail').disabled = (status!=='due' && out.done==null);
+
+      // If broken: hint
+      if (status==='broken'){
+        dRevealHint.textContent = '此胶囊已破约。历史仍保留，但不再进入到期揭晓流程。';
+      }
+    }
+
+    function statusLabel(s){
+      return ({active:'进行中', due:'已到期', completed:'完成', failed:'未完成', broken:'破约'})[s] || s;
+    }
+
+    function openDetail(id){
+      store.selectedId = id;
+      const c = store.capsules.find(x=>x.id===id);
+      if (!c) return;
+      render();
+      // scroll into detail
+      detailEl.scrollIntoView({behavior: 'smooth', block: 'start'});
+    }
+
+    function closeDetail(){
+      store.selectedId = null;
+      detailEl.classList.remove('open');
+      vaultDoor.classList.remove('open');
+      revealPaper.classList.remove('show');
+      rpText.textContent = '';
+      rpCursor.style.display = 'none';
+      render();
+    }
+
+    // ----------------------------
+    // Card tilt
+    // ----------------------------
+    function attachTilt(el){
+      let raf = 0;
+      const max = 9;
+      const onMove = (ev) => {
+        const r = el.getBoundingClientRect();
+        const px = (ev.clientX - r.left) / r.width;
+        const py = (ev.clientY - r.top) / r.height;
+        const rx = (py - 0.5) * -max;
+        const ry = (px - 0.5) * max;
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(()=>{
+          el.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-1px)`;
+        });
+      };
+      const reset = () => {
+        el.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+      };
+      el.addEventListener('mousemove', onMove);
+      el.addEventListener('mouseleave', reset);
+      el.addEventListener('blur', reset);
+    }
+
+    // ----------------------------
+    // Modal create flow
+    // ----------------------------
+    function openModal(){
+      backdrop.classList.add('open');
+      // defaults
+      fTitle.value = '';
+      fLetter.value = '';
+      fCriteria.value = '';
+      fDays.value = '';
+      const d = new Date();
+      d.setDate(d.getDate()+30);
+      fDue.value = fmtDate(d);
+      setToggle(tEvidence, true);
+      setToggle(tCooling, true);
+      updatePreview();
+      setTimeout(()=>fTitle.focus(), 0);
+    }
+
+    function closeModal(){
+      backdrop.classList.remove('open');
+      stopHold();
+    }
+
+    function setToggle(el, on){
+      el.dataset.on = on ? 'true' : 'false';
+      el.setAttribute('aria-checked', on ? 'true' : 'false');
+    }
+
+    function toggle(el){
+      setToggle(el, el.dataset.on !== 'true');
+    }
+
+    function updatePreview(){
+      const title = fTitle.value.trim() || '（标题预览）';
+      const due = fDue.value || '—';
+      const letter = fLetter.value.trim() || '写下你真正想做到的事。锁定后，未来会揭晓。';
+      const criteria = fCriteria.value.trim() || '—';
+      const fp = tinyHash(`${title}|${due}|${letter}`);
+
+      pvTitle.textContent = title;
+      pvDue.textContent = `到期：${due}`;
+      pvHash.textContent = `指纹：#${fp}`;
+      pvText.textContent = letter;
+      pvCriteria.textContent = criteria;
+
+      // fancy subtle pulse
+      $('#preview').animate([
+        { transform:'translateY(0px)' },
+        { transform:'translateY(-1px)' },
+        { transform:'translateY(0px)' },
+      ], { duration: 500, easing: 'cubic-bezier(.2,.9,.15,1)'});
+    }
+
+    // Hold-to-lock
+    let holdTimer = null;
+    let holdStart = 0;
+    const HOLD_MS = 1300;
+
+    function startHold(){
+      if (holdTimer) return;
+      btnHold.dataset.holding = 'true';
+      holdStart = performance.now();
+      holdProg.style.transform = 'translateX(-100%)';
+
+      const tick = () => {
+        const t = performance.now();
+        const p = clamp((t-holdStart)/HOLD_MS, 0, 1);
+        holdProg.style.transform = `translateX(${(-100 + p*100)}%)`;
+        if (p >= 1){
+          stopHold(true);
+          createCapsule();
+          return;
+        }
+        holdTimer = requestAnimationFrame(tick);
+      };
+      holdTimer = requestAnimationFrame(tick);
+    }
+
+    function stopHold(success=false){
+      if (holdTimer){
+        cancelAnimationFrame(holdTimer);
+        holdTimer = null;
+      }
+      btnHold.dataset.holding = 'false';
+      if (!success){
+        holdProg.style.transform = 'translateX(-100%)';
+      }
+    }
+
+    function createCapsule(){
+      const title = fTitle.value.trim();
+      const letter = fLetter.value.trim();
+      const criteria = fCriteria.value.trim();
+      const dueStr = fDue.value;
+
+      if (!title || !letter || !dueStr){
+        toast('请填写：标题 / 到期日 / 承诺信');
+        return;
+      }
+
+      const dueAt = new Date(dueStr + 'T23:59:59').getTime();
+      const lockedAt = Date.now();
+      const fingerprint = tinyHash(`${title}|${fmtDate(dueAt)}|${letter}`);
+
+      const c = {
+        id: uid(),
+        title,
+        letter,
+        criteria,
+        dueAt,
+        lockedAt,
+        fingerprint,
+        options: {
+          evidence: (tEvidence.dataset.on === 'true'),
+          cooling: (tCooling.dataset.on === 'true'),
+        },
+        addendums: [],
+        status: 'active',
+        outcome: { done: null, note: '', evidenceUrl: '' },
+        break: null,
+      };
+
+      store.capsules.push(c);
+      save();
+      closeModal();
+      toast('已锁定：承诺写入历史');
+      render();
+
+      // quick dramatic cue
+      flash();
+    }
+
+    function flash(){
+      document.body.animate([
+        { filter: 'brightness(1) contrast(1)' },
+        { filter: 'brightness(1.12) contrast(1.08)' },
+        { filter: 'brightness(1) contrast(1)' },
+      ], { duration: 520, easing: 'cubic-bezier(.16,1,.3,1)' });
+    }
+
+    // ----------------------------
+    // Reveal animation
+    // ----------------------------
+    let typingTimer = null;
+    function typewriter(text, speed=12){
+      clearInterval(typingTimer);
+      rpText.textContent = '';
+      rpCursor.style.display = '';
+      let i = 0;
+      typingTimer = setInterval(()=>{
+        rpText.textContent += text[i++] || '';
+        if (i >= text.length){
+          clearInterval(typingTimer);
+          rpCursor.style.display = 'none';
+        }
+      }, speed);
+    }
+
+    function openVault(){
+      const c = store.capsules.find(x=>x.id===store.selectedId);
+      if (!c) return;
+      const status = computeStatus(c);
+      if (status === 'broken'){
+        toast('已破约：无法揭晓');
+        return;
+      }
+
+      // open door
+      vaultDoor.classList.add('open');
+
+      // show paper after delay
+      setTimeout(()=>{
+        revealPaper.classList.add('show');
+        // full text only if due; else partial preview
+        const text = status==='due'
+          ? c.letter
+          : (c.letter.length > 240 ? (c.letter.slice(0,240) + '…') : c.letter);
+        typewriter(text, status==='due' ? 10 : 13);
+      }, 420);
+
+      toast(status==='due' ? '揭晓开始：面对当初的你' : '预览锁盒：全文到期解锁');
+    }
+
+    // ----------------------------
+    // Actions in detail
+    // ----------------------------
+    function saveAddendum(){
+      const c = store.capsules.find(x=>x.id===store.selectedId);
+      if (!c) return;
+      const text = dAddendum.value.trim();
+      if (!text){ toast('附言为空'); return; }
+      c.addendums = c.addendums || [];
+      c.addendums.unshift({ ts: Date.now(), text });
+      dAddendum.value = '';
+      toast('已保存附言');
+      render();
+    }
+
+    function setOutcome(done){
+      const c = store.capsules.find(x=>x.id===store.selectedId);
+      if (!c) return;
+      const status = computeStatus(c);
+      if (status !== 'due' && c.outcome?.done==null){
+        toast('未到期：到期后才能验收');
+        return;
+      }
+      c.outcome = c.outcome || { done:null, note:'', evidenceUrl:'' };
+      c.outcome.done = done;
+      toast(done ? '已标记完成' : '已标记未完成');
+      if (done) confettiBurst();
+      render();
+    }
+
+    function saveOutcomeFields(){
+      const c = store.capsules.find(x=>x.id===store.selectedId);
+      if (!c) return;
+      c.outcome = c.outcome || { done:null, note:'', evidenceUrl:'' };
+      c.outcome.evidenceUrl = dEvidence.value.trim();
+      c.outcome.note = dNote.value.trim();
+      toast('已保存验收信息');
+      render();
+    }
+
+    function requestBreak(){
+      const c = store.capsules.find(x=>x.id===store.selectedId);
+      if (!c) return;
+      if (computeStatus(c)==='broken'){
+        toast('已是破约状态');
+        return;
+      }
+      const reason = prompt('破约原因（会被记录，无法删除）：', '目标不再合理 / 资源变化 / 其他');
+      if (!reason) return;
+      const requestedAt = Date.now();
+      const effectiveAt = requestedAt + (c.options?.cooling ? 1000*60*60*24 : 1000*5); // 24h cooling; if off -> 5s
+      c.break = { requestedAt, effectiveAt, reason };
+      toast(c.options?.cooling ? '已进入冷静期：24 小时后生效' : '破约已提交：即将生效');
+      render();
+    }
+
+    // ----------------------------
+    // Filter
+    // ----------------------------
+    function cycleFilter(){
+      const order = ['all','active','due','completed','broken'];
+      const i = order.indexOf(store.filter);
+      store.filter = order[(i+1) % order.length];
+      toast(`筛选：${chipFilter.textContent} → ${({all:'全部',active:'进行中',due:'到期',completed:'已验收',broken:'已破约'})[store.filter]}`);
+      render();
+    }
+
+    // ----------------------------
+    // Import/Export
+    // ----------------------------
+    function exportJSON(){
+      const payload = JSON.stringify({ capsules: store.capsules }, null, 2);
+      navigator.clipboard?.writeText(payload).then(()=>{
+        toast('JSON 已复制到剪贴板');
+      }).catch(()=>{
+        prompt('复制下面 JSON：', payload);
+      });
+    }
+
+    function importJSON(){
+      const raw = prompt('粘贴 JSON（会覆盖当前本地数据）：');
+      if (!raw) return;
+      try{
+        const obj = JSON.parse(raw);
+        if (!obj || !Array.isArray(obj.capsules)) throw new Error('bad format');
+        store.capsules = obj.capsules;
+        store.selectedId = null;
+        toast('导入完成');
+        render();
+      }catch(e){
+        toast('导入失败：格式不正确');
+      }
+    }
+
+    // ----------------------------
+    // Demo data
+    // ----------------------------
+    function seed(){
+      const t = Date.now();
+      const make = (title, days, letter, criteria, judged=null) => {
+        const dueAt = t + days*86400*1000;
+        const lockedAt = t - clamp(days*0.35, 1, 18)*86400*1000;
+        const fingerprint = tinyHash(`${title}|${fmtDate(dueAt)}|${letter}`);
+        const c = {
+          id: uid(), title, letter, criteria,
+          dueAt, lockedAt, fingerprint,
+          options: { evidence:true, cooling:true },
+          addendums: [],
+          status:'active',
+          outcome: { done: null, note:'', evidenceUrl:'' },
+          break: null,
+        };
+        if (judged === true) c.outcome = { done:true, note:'关键：把任务拆到每天 25 分钟。', evidenceUrl:'https://example.com/proof' };
+        if (judged === false) c.outcome = { done:false, note:'阻碍：没有预留低能量版本。', evidenceUrl:'' };
+        return c;
+      };
+
+      store.capsules = [
+        make('30 天精读：每天一篇', 7, '未来的我：别等状态。每天只要 25 分钟，读完一篇并做 10 个词汇卡。你会感谢现在的我。', '7 天内完成 7 篇精读+10x7 词卡', null),
+        make('作品集：上线一个可展示的页面', 2, '你不需要“完美产品”。你只需要一个能被别人打开的链接。把最小可行版本推上去。', '上线可访问的作品集页面（含 3 个作品）', null),
+        make('把作息拉回：23:30 前睡', -1, '如果你现在看到这封信，说明那段混乱已经过去。请把睡前一小时留给安静和阅读。', '连续 14 天 23:30 前入睡', true),
+      ];
+
+      toast('已生成 Demo 胶囊');
+      render();
+    }
+
+    function fastDue(){
+      const t = Date.now();
+      const dueAt = t + 2*60*1000; // 2 min
+      const lockedAt = t;
+      const title = '快速到期：2 分钟后揭晓';
+      const letter = '未来的我：如果你看到这封信，请立刻做一件你一直拖延的小事：关掉干扰，专注 5 分钟。你只需要开始。';
+      const criteria = '专注 5 分钟并写下第一步';
+      const fingerprint = tinyHash(`${title}|${fmtDate(dueAt)}|${letter}`);
+      store.capsules.unshift({
+        id: uid(), title, letter, criteria,
+        dueAt, lockedAt, fingerprint,
+        options: { evidence:false, cooling:true },
+        addendums: [],
+        status:'active',
+        outcome: { done:null, note:'', evidenceUrl:'' },
+        break: null,
+      });
+      toast('已创建：2 分钟后到期');
+      render();
+    }
+
+    // ----------------------------
+    // Confetti
+    // ----------------------------
+    const confetti = $('#confetti');
+    const cctx = confetti.getContext('2d');
+    let confettiParticles = [];
+    function confettiResize(){
+      const dpr = Math.max(1, Math.min(2, window.devicePixelRatio||1));
+      confetti.width = Math.floor(innerWidth*dpr);
+      confetti.height = Math.floor(innerHeight*dpr);
+      cctx.setTransform(dpr,0,0,dpr,0,0);
+    }
+
+    function confettiBurst(){
+      confettiResize();
+      confetti.style.display = 'block';
+      confettiParticles = [];
+      const n = 140;
+      const cx = innerWidth/2;
+      const cy = innerHeight*0.35;
+      for (let i=0;i<n;i++){
+        const a = Math.random()*Math.PI*2;
+        const sp = 4 + Math.random()*9;
+        confettiParticles.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(a)*sp,
+          vy: Math.sin(a)*sp - 6,
+          g: 0.18 + Math.random()*0.12,
+          r: 2 + Math.random()*3,
+          o: 1,
+          w: 6 + Math.random()*6,
+          h: 2 + Math.random()*6,
+          rot: Math.random()*Math.PI,
+          vr: (Math.random()-.5)*0.2,
+          // no hardcoded colors: use gradient via composite (still colorful by background)
+        });
+      }
+      let t = 0;
+      const step = ()=>{
+        t++;
+        cctx.clearRect(0,0,innerWidth,innerHeight);
+        cctx.save();
+        cctx.globalCompositeOperation = 'lighter';
+        for (const p of confettiParticles){
+          p.vy += p.g;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vr;
+          p.o *= 0.992;
+          cctx.globalAlpha = p.o;
+          cctx.translate(p.x, p.y);
+          cctx.rotate(p.rot);
+          const grad = cctx.createLinearGradient(-p.w,0,p.w,0);
+          grad.addColorStop(0, 'rgba(109,240,255,.75)');
+          grad.addColorStop(.5, 'rgba(155,123,255,.65)');
+          grad.addColorStop(1, 'rgba(255,181,109,.70)');
+          cctx.fillStyle = grad;
+          cctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+          cctx.setTransform(1,0,0,1,0,0);
+        }
+        cctx.restore();
+
+        if (t < 120){
+          requestAnimationFrame(step);
+        } else {
+          confetti.style.display = 'none';
+          cctx.clearRect(0,0,innerWidth,innerHeight);
+        }
+      };
+      requestAnimationFrame(step);
+    }
+
+    // ----------------------------
+    // Animated background (particles + parallax)
+    // ----------------------------
+    const bg = $('#bgCanvas');
+    const bctx = bg.getContext('2d');
+    let particles = [];
+    let mouse = { x: innerWidth/2, y: innerHeight/2, tx: innerWidth/2, ty: innerHeight/2 };
+
+    function bgResize(){
+      const dpr = Math.max(1, Math.min(2, window.devicePixelRatio||1));
+      bg.width = Math.floor(innerWidth*dpr);
+      bg.height = Math.floor(innerHeight*dpr);
+      bctx.setTransform(dpr,0,0,dpr,0,0);
+    }
+
+    function bgInit(){
+      bgResize();
+      const n = Math.round(Math.sqrt(innerWidth*innerHeight)/18);
+      particles = [];
+      for (let i=0;i<n;i++){
+        particles.push({
+          x: Math.random()*innerWidth,
+          y: Math.random()*innerHeight,
+          r: 0.8 + Math.random()*1.8,
+          vx: (Math.random()-.5)*0.35,
+          vy: (Math.random()-.5)*0.35,
+          a: 0.08 + Math.random()*0.22,
+          phase: Math.random()*Math.PI*2,
+        });
+      }
+    }
+
+    function bgStep(){
+      // gentle easing to target
+      mouse.x += (mouse.tx - mouse.x)*0.06;
+      mouse.y += (mouse.ty - mouse.y)*0.06;
+
+      bctx.clearRect(0,0,innerWidth,innerHeight);
+
+      // background film glow
+      const g = bctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, Math.max(innerWidth, innerHeight)*0.6);
+      g.addColorStop(0, 'rgba(109,240,255,.035)');
+      g.addColorStop(.4, 'rgba(155,123,255,.028)');
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      bctx.fillStyle = g;
+      bctx.fillRect(0,0,innerWidth,innerHeight);
+
+      // particles
+      for (const p of particles){
+        p.phase += 0.012;
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < -20) p.x = innerWidth+20;
+        if (p.x > innerWidth+20) p.x = -20;
+        if (p.y < -20) p.y = innerHeight+20;
+        if (p.y > innerHeight+20) p.y = -20;
+
+        const dx = (p.x - mouse.x);
+        const dy = (p.y - mouse.y);
+        const dist = Math.sqrt(dx*dx + dy*dy);
+        const glow = Math.max(0, 1 - dist/520);
+
+        bctx.beginPath();
+        bctx.arc(p.x + dx*0.006, p.y + dy*0.006, p.r + glow*1.3, 0, Math.PI*2);
+        bctx.fillStyle = `rgba(255,255,255,${p.a*(0.55 + glow*1.6)})`;
+        bctx.fill();
+
+        // connecting lines (subtle)
+        if (glow > 0.35){
+          bctx.beginPath();
+          bctx.moveTo(p.x, p.y);
+          bctx.lineTo(mouse.x, mouse.y);
+          bctx.strokeStyle = `rgba(109,240,255,${0.015 + glow*0.02})`;
+          bctx.lineWidth = 1;
+          bctx.stroke();
+        }
+      }
+
+      requestAnimationFrame(bgStep);
+    }
+
+    // ----------------------------
+    // Helpers
+    // ----------------------------
+    function escapeHtml(str){
+      if (str == null) return '';
+      return String(str)
+        .replaceAll('&','&amp;')
+        .replaceAll('<','&lt;')
+        .replaceAll('>','&gt;')
+        .replaceAll('"','&quot;')
+        .replaceAll("'",'&#039;');
+    }
+    function shorten(str, n){
+      if (!str) return '';
+      const s = String(str).replace(/\s+/g,' ').trim();
+      return s.length > n ? s.slice(0, n-1) + '…' : s;
+    }
+
+    // ----------------------------
+    // Event wiring
+    // ----------------------------
+    function bind(){
+      // open modal
+      $('#btnNew').addEventListener('click', openModal);
+      $('#btnNew2').addEventListener('click', openModal);
+      $('#btnHeroCreate').addEventListener('click', openModal);
+
+      $('#btnHeroTour').addEventListener('click', ()=>{
+        if (!store.capsules.length) seed();
+        const due = sortedCapsules().find(c => computeStatus(c)==='due') || sortedCapsules()[0];
+        if (due) openDetail(due.id);
+        setTimeout(()=>openVault(), 600);
+      });
+
+      $('#btnHeroFast').addEventListener('click', ()=>{
+        fastDue();
+        const c = store.capsules[0];
+        openDetail(c.id);
+      });
+
+      $('#btnDueNow').addEventListener('click', ()=>{
+        const due = sortedCapsules().find(c => computeStatus(c)==='due') || sortedCapsules()[0];
+        if (due) openDetail(due.id);
+        else toast('暂无胶囊');
+      });
+
+      // close modal
+      btnClose.addEventListener('click', closeModal);
+      backdrop.addEventListener('click', (e)=>{ if(e.target===backdrop) closeModal(); });
+      window.addEventListener('keydown', (e)=>{
+        if (e.key==='Escape'){
+          if (backdrop.classList.contains('open')) closeModal();
+          else if (store.selectedId) closeDetail();
+        }
+      });
+
+      // inputs update preview
+      [fTitle, fDue, fLetter, fCriteria].forEach(el=>el.addEventListener('input', updatePreview));
+
+      fDays.addEventListener('input', ()=>{
+        const v = parseInt(fDays.value.replace(/\D/g,''), 10);
+        if (!Number.isFinite(v)) return;
+        const d = new Date();
+        d.setDate(d.getDate() + clamp(v, 1, 3650));
+        fDue.value = fmtDate(d);
+        updatePreview();
+      });
+
+      // toggles
+      for (const t of [tEvidence, tCooling]){
+        t.addEventListener('click', ()=>{ toggle(t); toast(t===tEvidence ? `证据模式：${t.dataset.on==='true'?'开':'关'}` : `冷静期：${t.dataset.on==='true'?'开':'关'}`); });
+        t.addEventListener('keydown', (e)=>{ if(e.key==='Enter' || e.key===' ') { e.preventDefault(); toggle(t); } });
+      }
+
+      // hold to lock (pointer)
+      btnHold.addEventListener('pointerdown', (e)=>{
+        btnHold.setPointerCapture(e.pointerId);
+        startHold();
+      });
+      const cancelHold = ()=>stopHold(false);
+      btnHold.addEventListener('pointerup', cancelHold);
+      btnHold.addEventListener('pointercancel', cancelHold);
+      btnHold.addEventListener('pointerleave', cancelHold);
+
+      // filter
+      $('#btnFilter').addEventListener('click', cycleFilter);
+
+      // detail actions
+      $('#btnSaveAddendum').addEventListener('click', saveAddendum);
+      $('#btnOpen').addEventListener('click', openVault);
+      $('#btnMarkDone').addEventListener('click', ()=>setOutcome(true));
+      $('#btnMarkFail').addEventListener('click', ()=>setOutcome(false));
+      $('#btnSaveOutcome').addEventListener('click', saveOutcomeFields);
+      $('#btnBreak').addEventListener('click', requestBreak);
+
+      // seed/reset
+      $('#btnSeed').addEventListener('click', seed);
+      $('#btnReset').addEventListener('click', ()=>{
+        if (!confirm('确定清空本地数据？')) return;
+        store.capsules = [];
+        store.selectedId = null;
+        store.filter = 'all';
+        save();
+        toast('已重置');
+        render();
+      });
+
+      // export/import
+      $('#btnExport').addEventListener('click', exportJSON);
+      $('#btnImport').addEventListener('click', importJSON);
+
+      // mouse parallax
+      window.addEventListener('mousemove', (e)=>{
+        mouse.tx = e.clientX;
+        mouse.ty = e.clientY;
+      });
+
+      // resize
+      window.addEventListener('resize', ()=>{
+        bgResize();
+        confettiResize();
+        bgInit();
+      });
+
+      // tick loop for countdown updates and status transitions
+      setInterval(()=>{
+        // auto apply break cooldown
+        let changed = false;
+        for (const c of store.capsules){
+          if (c.break && Date.now() >= c.break.effectiveAt && c.status !== 'broken'){
+            c.status = 'broken';
+            changed = true;
+          }
+        }
+        if (changed) save();
+        render();
+      }, 1000);
+    }
+
+    // ----------------------------
+    // Boot
+    // ----------------------------
+    load();
+    bind();
+    bgInit();
+    requestAnimationFrame(bgStep);
+    confettiResize();
+
+    // default focus-safe date
+    if (!fDue.value){
+      const d = new Date(); d.setDate(d.getDate()+30);
+      fDue.value = fmtDate(d);
+    }
+
+    // first render
+    render();
+
+    // ensure preview updates even before open modal
+    updatePreview();
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "individual": {
+    "return-phrase": "apple"
+  },
+  "ec": {
+    "word": [
+      {
+        "prototype": "apple",
+        "trs": [
+          {
+            "tr": [
+              {
+                "l": {
+                  "i": [
+                    "n. 苹果（复数）"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

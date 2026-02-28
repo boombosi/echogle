@@ -1,0 +1,23 @@
+CREATE TABLE `user_vocabulary` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT COMMENT '主键ID',
+  `user_id` bigint unsigned NOT NULL COMMENT '用户ID',
+  `wordbook_id` bigint unsigned NOT NULL COMMENT '所属单词本ID',
+  `uk_phonetic` varchar(255) DEFAULT NULL COMMENT '英式音标',
+  `uk_audio_url` varchar(255) DEFAULT NULL,
+  `us_audio_url` varchar(255) DEFAULT NULL,
+  `us_phonetic` varchar(255) DEFAULT NULL COMMENT '美式音标',
+  `term` varchar(100) NOT NULL COMMENT '单词拼写',
+  `item_type` tinyint unsigned NOT NULL COMMENT '词条类型 1-单词 2-词组',
+  `sense` json NOT NULL COMMENT '词条',
+  `note` varchar(5000) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '用户自定义笔记',
+  `is_mastered` tinyint unsigned NOT NULL DEFAULT '0' COMMENT '是否掌握 0-未掌握 1-已掌握',
+  `is_deleted` tinyint unsigned NOT NULL DEFAULT '0' COMMENT '逻辑删除',
+  `gmt_create` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `gmt_modified` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_book_word` (`wordbook_id`,`term`),
+  KEY `idx_user_word` (`user_id`,`term`),
+  KEY `idx_book_status` (`wordbook_id`,`is_mastered`),
+  KEY `idx_user_vocabulary_user_mastered_deleted` (`user_id`,`is_mastered`,`is_deleted`),
+  CONSTRAINT `fk_vocab_book` FOREIGN KEY (`wordbook_id`) REFERENCES `user_wordbook` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=24 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='用户单词(卡片)表'

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.echogle.server.mapper.AdminArticleMapper">
+
+    <select id="countActiveParagraphByArticleId" resultType="java.lang.Integer">
+        SELECT COUNT(1)
+        FROM article_paragraph
+        WHERE article_id = #{articleId}
+          AND is_deleted = 0
+    </select>
+
+    <select id="countParagraphWithNonEmptyAudioTimestampByArticleId" resultType="java.lang.Integer">
+        SELECT COUNT(1)
+        FROM article_paragraph
+        WHERE article_id = #{articleId}
+          AND is_deleted = 0
+          AND audio_timestamp IS NOT NULL
+          AND JSON_TYPE(audio_timestamp) &lt;&gt; 'NULL'
+          AND NOT (
+                JSON_TYPE(audio_timestamp) = 'ARRAY'
+                AND JSON_LENGTH(audio_timestamp) = 0
+          )
+    </select>
+
+    <select id="countParagraphWithNonEmptyAudioTimestampByArticleIdAndSortOrder" resultType="java.lang.Integer">
+        SELECT COUNT(1)
+        FROM article_paragraph
+        WHERE article_id = #{articleId}
+          AND sort_order = #{sortOrder}
+          AND is_deleted = 0
+          AND audio_timestamp IS NOT NULL
+          AND JSON_TYPE(audio_timestamp) &lt;&gt; 'NULL'
+          AND NOT (
+                JSON_TYPE(audio_timestamp) = 'ARRAY'
+                AND JSON_LENGTH(audio_timestamp) = 0
+          )
+    </select>
+
+    <select id="selectEnglishTextByArticleIdAndSortOrder" resultType="java.lang.String">
+        SELECT english_text
+        FROM article_paragraph
+        WHERE article_id = #{articleId}
+          AND sort_order = #{sortOrder}
+          AND is_deleted = 0
+        LIMIT 1
+    </select>
+
+    <update id="updateAudioTimestampAndAutoFillAudioUrlByArticleIdAndSortOrder">
+        UPDATE article_paragraph
+        SET audio_timestamp = CAST(#{audioTimestampJson} AS JSON),
+            audio_url = CASE
+                WHEN audio_url IS NULL OR TRIM(audio_url) = '' THEN #{audioUrl}
+                ELSE audio_url
+            END
+        WHERE article_id = #{articleId}
+          AND sort_order = #{sortOrder}
+          AND is_deleted = 0
+    </update>
+
+    <insert id="batchInsertParagraphs">
+        INSERT INTO article_paragraph (
+            article_id,
+            sort_order,
+            section_title,
+            english_text,
+            chinese_text,
+            audio_url,
+            metadata,
+            is_deleted
+        ) VALUES
+        <foreach collection="rows" item="row" separator=",">
+            (
+                #{row.articleId},
+                #{row.sortOrder},
+                #{row.sectionTitle},
+                #{row.englishText},
+                #{row.chineseText},
+                #{row.audioUrl},
+                #{row.metadataJson},
+                0
+            )
+        </foreach>
+    </insert>
+</mapper>

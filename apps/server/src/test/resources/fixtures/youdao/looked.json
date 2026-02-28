@@ -1,0 +1,25 @@
+{
+  "individual": {
+    "return-phrase": "look"
+  },
+  "ec": {
+    "word": [
+      {
+        "prototype": "look",
+        "trs": [
+          {
+            "tr": [
+              {
+                "l": {
+                  "i": [
+                    "v. 看，瞧( look的过去式和过去分词 )"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

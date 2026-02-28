@@ -1,0 +1,36 @@
+{
+  "seeAlso": "A",
+  "seealso": "B",
+  "ec": {
+    "word": [
+      {
+        "usphone": "kɔːl",
+        "ukphone": "kɔːl",
+        "usspeech": "call&type=2",
+        "ukspeech": "call&type=1",
+        "trs": [
+          {
+            "tr": [
+              {
+                "l": {
+                  "i": [
+                    "v. 呼叫",
+                    "n. 电话"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "wfs": [
+          {
+            "wf": {
+              "name": "复数",
+              "value": "calls"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

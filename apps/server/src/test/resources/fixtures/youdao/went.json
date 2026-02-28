@@ -1,0 +1,25 @@
+{
+  "individual": {
+    "return-phrase": "went"
+  },
+  "ec": {
+    "word": [
+      {
+        "prototype": "wend",
+        "trs": [
+          {
+            "tr": [
+              {
+                "l": {
+                  "i": [
+                    "v. 去，过去（go 的过去式）"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

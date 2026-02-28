@@ -1,0 +1,2411 @@
+{
+"sourceFile": "",
+"sections": [
+{
+"sectionTitle": "Introduction: The Illusion of Resolutions and the Need for Deep Internal Change",
+"paragraphs": [
+{
+"englishText": "You’re probably going to quit your new years resolution. And that’s okay. Most people do (studies show 80-90% failure rates) because most people don’t actually want to change on a deep, internal level. That is, they go about changing their life in the completely wrong way. They create a new years resolution because everyone else does – humans want to impress others more than they want to impress themselves... we create a superficial meaning out of status games – but they don’t meet the requirements for true change, which goes a lot deeper than convincing yourself you’re going to be more disciplined or productive this year.",
+"chineseText": "你大概率会放弃新年计划——这也没什么。大多数人都会这样（研究显示失败率约 80%–90%），因为多数人并不是真的想在内心深处改变。也就是说，他们用的方式从一开始就错了：之所以立新年计划，只是因为别人都在做——人更想让别人刮目相看，而不是让自己满意……我们把“地位竞赛”包装成某种意义——但这些做法并不满足真正改变的条件；真正的改变，比说服自己今年要更自律、更高产要深得多。",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "superficial",
+"pos": "adj.",
+"trs": "表面的；肤浅的",
+"evidence": "we create a superficial meaning"
+},
+{
+"itemType": "word",
+"term": "status",
+"pos": "n.",
+"trs": "地位；身份层级",
+"evidence": "status games"
+},
+{
+"itemType": "word",
+"term": "requirements",
+"pos": "n.",
+"trs": "必要条件",
+"evidence": "meet the requirements for true change"
+},
+{
+"itemType": "phrase",
+"term": "go about changing",
+"pos": "",
+"trs": "着手去改变（方式/做法）",
+"evidence": "they go about changing their life"
+}
+]
+}
+},
+{
+"englishText": "I’m not here to talk down on you. I’ve quit 10 times more goals than I’ve set. I think that should be the case for most people. But the fact that people try to change their lives and utterly fail almost every time holds true. So much so that it’s a meme for the gym to be crowded during January and return back to normal in February.",
+"chineseText": "我不是来贬低你的。我放弃过的目标，比我设定过的多十倍；我觉得大多数人都应该如此。但人们想改变生活却几乎次次惨败，这件事确实成立。甚至都成了个梗：健身房一月爆满，二月就恢复常态。",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "talk",
+"pos": "v.",
+"trs": "贬低；居高临下地说",
+"evidence": "talk down on you"
+},
+{
+"itemType": "word",
+"term": "utterly",
+"pos": "adv.",
+"trs": "彻底地；完全地",
+"evidence": "utterly fail almost every time"
+},
+{
+"itemType": "word",
+"term": "meme",
+"pos": "n.",
+"trs": "梗；网络段子",
+"evidence": "it’s a meme for the gym"
+}
+]
+}
+},
+{
+"englishText": "However, as much as I think new years resolutions are stupid, it’s always wise to reflect on the life you hate so you can launch yourself toward something that much better, as we will discuss. Human nature is a b*tch, and the worst feeling is when you make a promise to yourself and can’t help but break it. You start to feel helpless, and if you don’t know what you’re doing, you may continue the cycle for years on end: always wanting to change, but never being able to.",
+"chineseText": "不过，尽管我觉得新年计划挺蠢，回头审视自己讨厌的生活仍然是明智的——这样你才能把自己推向更好的方向，我们后面会谈。人性很难搞，最糟糕的感觉，就是你对自己许下承诺却又忍不住违背。你会开始无力，如果你不知道自己在干什么，这个循环可能一拖好多年：一直想变，却一直变不了。",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "reflect",
+"pos": "v.",
+"trs": "反思；回顾",
+"evidence": "reflect on the life you hate"
+},
+{
+"itemType": "word",
+"term": "launch",
+"pos": "v.",
+"trs": "推动自己起步；发力转向",
+"evidence": "launch yourself toward"
+},
+{
+"itemType": "word",
+"term": "helpless",
+"pos": "adj.",
+"trs": "无助的",
+"evidence": "You start to feel helpless"
+},
+{
+"itemType": "phrase",
+"term": "years on end",
+"pos": "",
+"trs": "连续很多年",
+"evidence": "for years on end"
+}
+],
+"grammarPlan": [
+{
+"title": "别把 as much as 当转折主干",
+"quote": "However, as much as I think new years resolutions are stupid, it’s always wise to reflect on the life you hate",
+"explanation": "常见误读：以为主句在 as much as 里；正确理解：主句是 it’s always wise...，前半只是让步。"
+}
+]
+}
+},
+{
+"englishText": "So whether you want to start the business, transform your body, or take the risk toward a more meaningful life without quitting after 2 weeks, I want to share 7 ideas you probably haven’t heard before on behavior change, psychology, and productivity so you can do just that in 2026. This will be comprehensive. This isn’t one of those letters that you read through and forget about. This is something you will want to bookmark, take notes on, and set aside time to think about.",
+"chineseText": "所以，不管你是想创业、蜕变身材，还是想冒险去过更有意义的生活、而不是两周就放弃，我都想分享 7 个你很可能没听过的想法，涉及行为改变、心理学和效率，让你在 2026 年真正做到。内容会很全面。这不是那种你看完就忘的文章；你会想把它收藏、做笔记，还要专门腾出时间去消化。",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "transform",
+"pos": "v.",
+"trs": "彻底改变；改造",
+"evidence": "transform your body"
+},
+{
+"itemType": "word",
+"term": "comprehensive",
+"pos": "adj.",
+"trs": "全面的；系统的",
+"evidence": "This will be comprehensive."
+},
+{
+"itemType": "word",
+"term": "bookmark",
+"pos": "v.",
+"trs": "收藏（网页/文章）",
+"evidence": "want to bookmark"
+},
+{
+"itemType": "phrase",
+"term": "set aside time",
+"pos": "",
+"trs": "专门留出时间",
+"evidence": "set aside time to think about"
+}
+]
+}
+},
+{
+"englishText": "The protocol at the end – to dig deep into your psyche and uncover what you truly want in life – will take about a full day to complete, with effects that last far longer than that. All I ask is that you dedicate your full attention to this. If you get bored skip to the next section and go back to fill in the blanks if you need to. Let’s begin. (I also turned this letter into a video if you would rather watch it)",
+"chineseText": "最后那套“流程”——用来深入你的内心、挖出你真正想要什么——大概需要整整一天才能完成，但影响会持续更久。我只希望你把全部注意力都放在这里。如果你觉得无聊，可以先跳到下一节，之后需要的话再回来补齐。我们开始吧。（如果你更愿意看视频，我也把这篇文章做成了视频）",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "protocol",
+"pos": "n.",
+"trs": "流程；步骤方案",
+"evidence": "The protocol at the end"
+},
+{
+"itemType": "word",
+"term": "psyche",
+"pos": "n.",
+"trs": "内心；心理世界",
+"evidence": "dig deep into your psyche"
+},
+{
+"itemType": "word",
+"term": "dedicate",
+"pos": "v.",
+"trs": "投入；专注用于",
+"evidence": "dedicate your full attention"
+},
+{
+"itemType": "phrase",
+"term": "fill in the blanks",
+"pos": "",
+"trs": "把缺的内容补上",
+"evidence": "go back to fill in the blanks"
+}
+]
+}
+}
+]
+},
+{
+"sectionTitle": "I – You aren’t where you want to be because you aren’t the person who would be there",
+"paragraphs": [
+{
+"englishText": "When it comes to New Year’s resolutions, people only focus on one of the two requirements for success: Changing your actions to make progress toward the goal (least important, second order). Changing who you are so that your behavior naturally follows (most important, first order).",
+"chineseText": "说到新年计划，人们往往只盯着成功的两个条件中的一个：改变行动，让自己朝目标推进（最不重要，属于第二层）。而更关键的是改变“你是谁”，让行为自然随之发生（最重要，第一层）。",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "requirements",
+"pos": "n.",
+"trs": "条件；要求",
+"evidence": "two requirements for success"
+},
+{
+"itemType": "word",
+"term": "naturally",
+"pos": "adv.",
+"trs": "自然而然地",
+"evidence": "behavior naturally follows"
+},
+{
+"itemType": "phrase",
+"term": "When it comes to",
+"pos": "",
+"trs": "说到；谈及",
+"evidence": "When it comes to New Year’s resolutions"
+}
+]
+}
+},
+{
+"englishText": "Most people set a surface-level goal, hype themselves up to remain disciplined for the first few weeks, then go back to their old ways without much struggle, because they were trying to build a great life on a rotting foundation. If this doesn’t make sense, let’s run through an example. Think of somebody successful. It can be a bodybuilder with a great physique, a founder/CEO worth hundreds of millions, or a charismatic dude who can chat up a group without a shred of anxiety entering his mind space.",
+"chineseText": "大多数人只设一个很表层的目标，前几周靠打鸡血维持自律，接着就不怎么费劲地回到老样子，因为他们是在一块腐烂的地基上想盖出好生活。如果你还没懂，我们举个例子：想一个成功的人。可以是身材很顶的健美运动员、身家数亿美元的创始人/CEO，或者一个很有魅力、能和一群人侃大山却几乎不紧张的家伙。",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "hype",
+"pos": "v.",
+"trs": "给自己打鸡血；煽动兴奋",
+"evidence": "hype themselves up"
+},
+{
+"itemType": "word",
+"term": "disciplined",
+"pos": "adj.",
+"trs": "自律的",
+"evidence": "remain disciplined"
+},
+{
+"itemType": "word",
+"term": "rotting",
+"pos": "adj.",
+"trs": "腐烂的；在崩坏的",
+"evidence": "a rotting foundation"
+},
+{
+"itemType": "word",
+"term": "shred",
+"pos": "n.",
+"trs": "一丁点（强调几乎没有）",
+"evidence": "without a shred of anxiety"
+},
+{
+"itemType": "phrase",
+"term": "go back to their old ways",
+"pos": "",
+"trs": "回到老习惯/老路",
+"evidence": "go back to their old ways"
+}
+]
+}
+},
+{
+"englishText": "Do you think the bodybuilder has to “grind” to eat healthy? Does the CEO have to discipline themselves to show up and lead the team? To you, it may seem like that on the surface, but the truth is that they can’t see themselves living any other way. The bodybuilder has to grind to eat unhealthily. The CEO has to force themself to lie in bed past their alarm clock, and they hate every second of it.",
+"chineseText": "你觉得健美运动员为了健康饮食得“硬熬”吗？CEO 为了到场带队得强迫自己自律吗？你表面上可能会这么想，但事实是：他们根本想象不出自己还能用别的方式活。健美运动员要“硬熬”的反而是吃得不健康；CEO 得逼着自己赖床超过闹钟时间，而且每一秒都讨厌。",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "grind",
+"pos": "v.",
+"trs": "硬扛；苦熬",
+"evidence": "has to “grind”"
+},
+{
+"itemType": "word",
+"term": "surface",
+"pos": "n.",
+"trs": "表面层面",
+"evidence": "on the surface"
+},
+{
+"itemType": "word",
+"term": "force",
+"pos": "v.",
+"trs": "强迫；逼自己",
+"evidence": "has to force themself"
+}
+]
+}
+},
+{
+"englishText": "To some people, my own lifestyle seems a bit extreme and disciplined. To me, it’s natural, and I don’t say that to contrast it with any other kind of lifestyle. I simply enjoy living this way. When my mom tells me that I should take a break, go out, and have some fun... I hold my tongue from telling her, “If I weren’t having fun, why would I be doing what I’m doing?”",
+"chineseText": "对有些人来说，我的生活方式看起来有点极端、也很自律。但对我而言很自然，我也不是想拿它去对比任何别的活法。我就是享受这样生活。妈妈劝我休息、出去玩、开心点时……我会忍住不说：“如果我不开心，我干嘛要做我在做的事？”",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "extreme",
+"pos": "adj.",
+"trs": "极端的；夸张的",
+"evidence": "seems a bit extreme"
+},
+{
+"itemType": "word",
+"term": "contrast",
+"pos": "v.",
+"trs": "对比；衬托",
+"evidence": "contrast it with"
+},
+{
+"itemType": "phrase",
+"term": "hold my tongue",
+"pos": "",
+"trs": "忍住不说",
+"evidence": "I hold my tongue"
+}
+]
+}
+},
+{
+"englishText": "Do not take this next sentence lightly. If you want a specific outcome in life, you must have the lifestyle that creates that outcome long before you reach it. If someone says they want to lose 30 pounds, I often don’t believe them. Not because I don’t think they are capable, but because there are too many times when that same person says “they can’t wait until they’re done losing weight so they can start to enjoy life again.” I hate to break it to you, but if you don’t adopt the lifestyle that led to you losing the weight, for life, and find a reason with a higher gravitational pull than the one tying you to your previous ways, then you will go straight back to where you started, and you can unhappily say that you wasted the resource you will never get back: time.",
+"chineseText": "下面这句话别轻视。你想要某个结果，就必须在抵达之前很久就活成会产出那个结果的生活方式。有人说想瘦 30 磅，我常常不太信。不是我觉得他做不到，而是太多人一边减肥一边说“等我瘦完就可以重新享受生活了”。我不想泼你冷水，但如果你不把带你瘦下来的那套生活方式变成终身习惯，并且找一个比“把你拽回旧习惯”的力量更强的理由，那你就会直接回到原点，然后只能不情不愿地承认：你浪费了唯一拿不回来的资源——时间。",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "outcome",
+"pos": "n.",
+"trs": "结果；产出",
+"evidence": "a specific outcome"
+},
+{
+"itemType": "word",
+"term": "capable",
+"pos": "adj.",
+"trs": "有能力的",
+"evidence": "I don’t think they are capable"
+},
+{
+"itemType": "word",
+"term": "adopt",
+"pos": "v.",
+"trs": "采纳并长期实行",
+"evidence": "adopt the lifestyle"
+},
+{
+"itemType": "word",
+"term": "gravitational",
+"pos": "adj.",
+"trs": "像引力一样的（强拉力）",
+"evidence": "higher gravitational pull"
+},
+{
+"itemType": "phrase",
+"term": "I hate to break it to you",
+"pos": "",
+"trs": "我不想泼你冷水，但…",
+"evidence": "I hate to break it to you"
+}
+],
+"grammarPlan": [
+{
+"title": "先抓 if 主线再看条件堆叠",
+"quote": "but if you don’t adopt the lifestyle ... and find a reason ... then you will go straight back to where you started",
+"explanation": "常见误读：只看前半以为在讲减肥；正确理解：if 两个条件→then 结论：会回到原点。"
+}
+]
+}
+},
+{
+"englishText": "When you truly change yourself, all of your habits that don’t move the needle toward your goal become disgusting, because you have a deep and profound awareness of what kind of life those actions compound into. You are okay with your current standards because you are not fully aware of what they are or what they lead to. We will discuss how to uncover this, but we need to build up to that. You say you want to change. You say you want to “become financially free” and “get healthy,” but your actions show otherwise for a reason. And it goes a lot deeper than you think.",
+"chineseText": "当你真正改变自己时，那些对目标毫无推进作用的习惯会变得让你反感，因为你会深刻地意识到：这些行为日积月累会把人生带向什么样的结局。你之所以还能接受现在的标准，是因为你并没有真正看清它们是什么、又会把你带去哪。我们会讲怎么揭开这一点，但得先铺垫。你说你想改变，说想“财务自由”“变健康”，可你的行动却在证明相反——这背后有原因，而且比你想的更深。",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "needle",
+"pos": "n.",
+"trs": "关键进度指针（比喻：实质进展）",
+"evidence": "move the needle"
+},
+{
+"itemType": "word",
+"term": "compound",
+"pos": "v.",
+"trs": "复利式累积；越滚越大",
+"evidence": "actions compound into"
+},
+{
+"itemType": "word",
+"term": "standards",
+"pos": "n.",
+"trs": "标准；底线",
+"evidence": "current standards"
+},
+{
+"itemType": "phrase",
+"term": "show otherwise",
+"pos": "",
+"trs": "显示并非如此",
+"evidence": "your actions show otherwise"
+}
+]
+}
+}
+]
+},
+{
+"sectionTitle": "II – You aren’t where you want to be because you don’t want to be there",
+"paragraphs": [
+{
+"englishText": "Trust only movement. Life happens at the level of events, not of words. Trust movement. – Alfred Adler",
+"chineseText": "只相信行动。人生发生在事件层面，而不是语言层面。相信行动。——阿尔弗雷德·阿德勒",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "movement",
+"pos": "n.",
+"trs": "行动；实际推进",
+"evidence": "Trust only movement."
+},
+{
+"itemType": "word",
+"term": "level",
+"pos": "n.",
+"trs": "层面",
+"evidence": "at the level of events"
+}
+]
+}
+},
+{
+"englishText": "If you want to change who you are, you must understand how the mind works so that you can start to reprogram it. The first step to understanding the mind is to understand that all behavior is goal-oriented. When you think about it, this is kinda obvious, but when we dig into it, most people don’t want to hear it.",
+"chineseText": "如果你想改变自己，就得先搞懂大脑是怎么运作的，才能开始“重写程序”。理解心智的第一步，是明白所有行为都指向某个目的。仔细想想这挺显然，但一旦往深处挖，多数人反而不愿意接受。",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "reprogram",
+"pos": "v.",
+"trs": "重新编程；重塑",
+"evidence": "start to reprogram it"
+},
+{
+"itemType": "word",
+"term": "goal-oriented",
+"pos": "adj.",
+"trs": "以目标为导向的",
+"evidence": "behavior is goal-oriented"
+},
+{
+"itemType": "phrase",
+"term": "dig into it",
+"pos": "",
+"trs": "深挖；深入探究",
+"evidence": "when we dig into it"
+}
+]
+}
+},
+{
+"englishText": "You take a step forward because you want to reach a certain location. You scratch your nose because you want to make the itch go away. Those ones are clear, but most of the time, your goals are unconscious. You may not realize that when you sit on the couch in the middle of the day, you are trying to burn time before your next responsibility, as one simple example.",
+"chineseText": "你往前走一步，是因为你想抵达某个地方；你挠鼻子，是因为你想把痒劲儿消掉。这些很直观，但更多时候，你的目标是无意识的。比如你可能没意识到：白天坐在沙发上发呆，其实是在把时间耗到下一项责任到来之前。",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "itch",
+"pos": "n.",
+"trs": "痒；痒感",
+"evidence": "make the itch go away"
+},
+{
+"itemType": "word",
+"term": "unconscious",
+"pos": "adj.",
+"trs": "无意识的；潜意识的",
+"evidence": "your goals are unconscious"
+},
+{
+"itemType": "phrase",
+"term": "burn time",
+"pos": "",
+"trs": "消磨时间",
+"evidence": "trying to burn time"
+}
+]
+}
+},
+{
+"englishText": "On an even more unconscious and complex level, you pursue goals that can harm you, but you justify your actions in a way that is socially acceptable and doesn’t make you seem like a loser. As an example, if you can’t stop procrastinating your work, you may justify it with the fact that you “lack discipline,” but in reality, you are attempting to achieve a goal like you always are. In this case, that goal could be to protect yourself from the judgment that comes from finishing and sharing your work.",
+"chineseText": "在更无意识、更复杂的层面上，你会追逐一些甚至会伤害你的目标，但你会把自己的行为包装成“社会能接受、也不显得你很失败”的理由。比如你总拖延工作，你可能解释为自己“缺自律”，可实际上你还是在追求一个目标：比如保护自己不被评判——那种来自把作品做完、拿出去给人看的评判。",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "pursue",
+"pos": "v.",
+"trs": "追求；追逐",
+"evidence": "you pursue goals"
+},
+{
+"itemType": "word",
+"term": "justify",
+"pos": "v.",
+"trs": "为…辩解；合理化",
+"evidence": "justify your actions"
+},
+{
+"itemType": "word",
+"term": "procrastinating",
+"pos": "v.",
+"trs": "拖延",
+"evidence": "procrastinating your work"
+},
+{
+"itemType": "word",
+"term": "judgment",
+"pos": "n.",
+"trs": "评判；评价压力",
+"evidence": "protect yourself from the judgment"
+}
+],
+"grammarPlan": [
+{
+"title": "别把 but 后面读成转折结尾",
+"quote": "but in reality, you are attempting to achieve a goal like you always are. In this case, that goal could be to protect yourself...",
+"explanation": "常见误读：以为作者否定“缺自律”后就结束；正确理解：后面给出真正目的：自我保护免于评判。"
+}
+]
+}
+},
+{
+"englishText": "If you say you want to quit your dead-end job, but stay in it without any real reason, you may start to think you don’t have enough courage, or that you were never really a “risk taker,” but the truth is that you are pursuing the goal of safety, predictability, and an excuse to not look like a failure to everyone else in your life who also works a dead-end job.",
+"chineseText": "如果你说想辞掉那份没前途的工作，却又毫无真正理由地继续待着，你可能会以为是自己不够勇敢，或从来就不是“敢冒险的人”。但真相是：你在追求安全、可预测，以及一个不会让你在同样做着死胡同工作的人面前显得失败的借口。",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "dead-end",
+"pos": "adj.",
+"trs": "没有出路的；没前途的",
+"evidence": "dead-end job"
+},
+{
+"itemType": "word",
+"term": "courage",
+"pos": "n.",
+"trs": "勇气",
+"evidence": "don’t have enough courage"
+},
+{
+"itemType": "word",
+"term": "predictability",
+"pos": "n.",
+"trs": "可预测性；确定感",
+"evidence": "goal of safety, predictability"
+},
+{
+"itemType": "phrase",
+"term": "risk taker",
+"pos": "",
+"trs": "敢冒险的人",
+"evidence": "a “risk taker,”"
+}
+]
+}
+},
+{
+"englishText": "The lesson here is that real change requires changing your goals. I don’t mean setting some surface level goal because the act of doing that serves an unconscious goal that is actually harming you. That’s been ran through enough in the productivity space. I mean changing your point of view. Because that’s what a goal is. A goal is a projection into the future that acts as a lens of perception which allows you to notice information, ideas, and resources that aid in you achieving that goal. Now let’s dig a bit deeper, because if you don’t understand this, it only becomes more difficult to get out.",
+"chineseText": "这里的核心教训是：真正的改变，要求你改变“目标”。我不是说再设个表层目标，因为设目标这件事往往本身就在服务某个会伤害你的潜意识目标——这种话在效率圈已经说烂了。我说的是改变你的视角，因为目标本质上就是一种视角：它是对未来的投射，像一副“感知镜头”，让你更容易注意到能帮助你实现目标的信息、想法与资源。我们再往深处挖一点，因为如果你不懂这一点，想脱身只会更难。",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "projection",
+"pos": "n.",
+"trs": "投射；投向未来的设想",
+"evidence": "A goal is a projection into the future"
+},
+{
+"itemType": "word",
+"term": "lens",
+"pos": "n.",
+"trs": "镜头；视角（比喻）",
+"evidence": "a lens of perception"
+},
+{
+"itemType": "word",
+"term": "aid",
+"pos": "v.",
+"trs": "帮助；促成",
+"evidence": "resources that aid in you achieving"
+},
+{
+"itemType": "phrase",
+"term": "point of view",
+"pos": "",
+"trs": "看问题的角度",
+"evidence": "changing your point of view"
+}
+]
+}
+}
+]
+},
+{
+"sectionTitle": "III – You aren’t where you want to be because you’re afraid to be there",
+"paragraphs": [
+{
+"englishText": "The important thing for you to remember is that it does not matter in the least how you got the idea or where it came from. You may never have met a professional hypnotist. You may never have been formally hypnotized. But if you have accepted an idea - from yourself, your teachers, your parents, friends, advertisements, from any other source - and further, if you are firmly convinced that idea is true, it has the same power over you as the hypnotist’s words have over the hypnotized subject. – Maxwell Maltz",
+"chineseText": "你要记住最重要的一点是：这个念头从哪来、你怎么得到它，其实一点都不重要。你可能从没见过职业催眠师，也从没被正式催眠过。但只要你接受了某个观念——来自你自己、老师、父母、朋友、广告或任何来源——并且你还深信它是真的，它对你的控制力，就和催眠师的话对被催眠者的作用一样。——麦克斯韦·马尔兹",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "least",
+"pos": "n.",
+"trs": "最少程度（in the least：丝毫）",
+"evidence": "in the least"
+},
+{
+"itemType": "word",
+"term": "hypnotist",
+"pos": "n.",
+"trs": "催眠师",
+"evidence": "professional hypnotist"
+},
+{
+"itemType": "word",
+"term": "formally",
+"pos": "adv.",
+"trs": "正式地",
+"evidence": "formally hypnotized"
+},
+{
+"itemType": "word",
+"term": "convinced",
+"pos": "adj.",
+"trs": "确信的",
+"evidence": "firmly convinced"
+}
+]
+}
+},
+{
+"englishText": "Here’s how you’ve become who you are today, and how you will become who you will be tomorrow. This is the anatomy of identity: You want to achieve a goal. You perceive reality through the lens of that goal. You only notice “important” information and ideas that allows you to achieve that goal (learning). You act toward that goal and receive feedback that you are progressing toward it.",
+"chineseText": "你之所以成为今天的你，以及你将如何成为明天的你，大致就是这样运作的。这就是“身份”的剖面图：你想达成一个目标；你用这个目标的视角去看现实；你只会注意到那些能帮助你达成目标的“重要”信息与想法（学习）；你朝目标行动，并收到你正在接近它的反馈。",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "anatomy",
+"pos": "n.",
+"trs": "剖析；结构图",
+"evidence": "the anatomy of identity"
+},
+{
+"itemType": "word",
+"term": "perceive",
+"pos": "v.",
+"trs": "感知；看待",
+"evidence": "You perceive reality"
+},
+{
+"itemType": "word",
+"term": "feedback",
+"pos": "n.",
+"trs": "反馈",
+"evidence": "receive feedback"
+}
+]
+}
+},
+{
+"englishText": "You repeat that behavior until it becomes automatic and unconscious (conditioning). That behavior becomes a part of who you think you are (”I am the type of person who...”). You defend your identity to maintain psychological consistency. Your identity shapes new goals, restarting the cycle, and if that identity is disadvantageous toward a good life, this gets bad very quick.",
+"chineseText": "你重复那种行为，直到它变得自动、无意识（条件化）。行为会融进你对自己的认知里（“我是那种会……”的人）。你会为了维持心理一致性而捍卫自己的身份。身份又会塑造新的目标，让循环重启；如果这个身份不利于过好日子，事情很快就会变糟。",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "conditioning",
+"pos": "n.",
+"trs": "条件化；习得反应",
+"evidence": "unconscious (conditioning)"
+},
+{
+"itemType": "word",
+"term": "defend",
+"pos": "v.",
+"trs": "捍卫；维护",
+"evidence": "You defend your identity"
+},
+{
+"itemType": "word",
+"term": "consistency",
+"pos": "n.",
+"trs": "一致性",
+"evidence": "psychological consistency"
+},
+{
+"itemType": "word",
+"term": "disadvantageous",
+"pos": "adj.",
+"trs": "不利的",
+"evidence": "identity is disadvantageous"
+}
+]
+}
+},
+{
+"englishText": "The unfortunate reality is that you must break the cycle between steps 6 and 7, but this process starts when you are a child. You have the goal of survival. You are dependent on your parents to teach you how to survive. You had to conform. And since the way most people teach is through reward and punishment, unless you adopt their beliefs and values, you will be punished. You don’t actually think for yourself until you see through this.",
+"chineseText": "不幸的现实是：你必须在第 6 步和第 7 步之间把循环打断，可这套机制从你还是孩子时就开始了。你有“生存”的目标；你依赖父母教你如何生存；你不得不顺从。而由于多数人的教育方式是奖惩机制，除非你接受他们的信念与价值观，否则就会被惩罚。你真正开始独立思考，往往要等到你看穿这一切之后。",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "break",
+"pos": "v.",
+"trs": "打破；中断",
+"evidence": "must break the cycle"
+},
+{
+"itemType": "word",
+"term": "dependent",
+"pos": "adj.",
+"trs": "依赖的",
+"evidence": "You are dependent on your parents"
+},
+{
+"itemType": "word",
+"term": "conform",
+"pos": "v.",
+"trs": "顺从；随大流",
+"evidence": "You had to conform."
+},
+{
+"itemType": "phrase",
+"term": "see through",
+"pos": "",
+"trs": "看穿；识破",
+"evidence": "until you see through this"
+}
+]
+}
+},
+{
+"englishText": "But your parents have also gone through this process throughout their entire lives. That’s where it can get dangerous. Your parents, unless they broke the pattern themselves, were conditioned by the culturally accepted ideas of success from the Industrial age. They also carry the best and worst conditioning from their parents and their parents’ parents.",
+"chineseText": "但你的父母也在一生中经历过同样的过程，这就可能变得危险。除非他们自己打破了模式，否则他们也被工业时代社会所认可的“成功观”所塑造。他们还背着从上一代、再上一代传下来的最好的与最糟的条件化。",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "throughout",
+"pos": "prep.",
+"trs": "贯穿；遍及",
+"evidence": "throughout their entire lives"
+},
+{
+"itemType": "word",
+"term": "conditioned",
+"pos": "v.",
+"trs": "被塑造；被条件化",
+"evidence": "were conditioned by"
+},
+{
+"itemType": "word",
+"term": "culturally",
+"pos": "adv.",
+"trs": "文化层面上",
+"evidence": "culturally accepted ideas"
+}
+]
+}
+},
+{
+"englishText": "To take it a layer deeper, once you fulfill your physical survival needs (which is quite easy to do in today’s world, you’re practically born into safety), you start to survive on the conceptual or ideological level. You may not try to protect and reproduce your body, but you absolutely protect and reproduce your mind. It’s not difficult to see the war of ideas on the internet, and the participants are individual and group identities.",
+"chineseText": "再往深一层：当你满足了身体层面的生存需求（在今天这很容易，你几乎是生来就相对安全），你就开始在观念或意识形态层面“求生”。你未必在意保护并繁衍身体，但你一定会保护并复制自己的心智。网上的观念战争随处可见，而参战者其实是个人与群体的身份认同。",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "fulfill",
+"pos": "v.",
+"trs": "满足；实现",
+"evidence": "once you fulfill your physical survival needs"
+},
+{
+"itemType": "word",
+"term": "conceptual",
+"pos": "adj.",
+"trs": "概念层面的",
+"evidence": "the conceptual or ideological level"
+},
+{
+"itemType": "word",
+"term": "ideological",
+"pos": "adj.",
+"trs": "意识形态的",
+"evidence": "conceptual or ideological"
+},
+{
+"itemType": "word",
+"term": "participants",
+"pos": "n.",
+"trs": "参与者",
+"evidence": "the participants are"
+}
+]
+}
+},
+{
+"englishText": "When your body feels threatened, you go into fight or flight. When your identity feels threatened, the same thing happens. If you are heavily identified with a political ideology (by the process we talked about just before), you will feel threatened when someone challenges your beliefs. You literally feel the stress. You feel, emotionally, like you were just slapped in the face. Since most people don’t analyze their emotions for truth, you tend to get stuck in echo chambers and double down on claims that harm yourself and others. If you were raised in a religious household, and did not think for yourself, you will fight and attack others who threaten your psychological safety within that little bubble. The same thing happens when you unconsciously see yourself as a lawyer, a gamer, or somebody else who would not take the actions to achieve a better life.",
+"chineseText": "当身体感到威胁时，你会进入“战或逃”。当身份认同感到被威胁时，也是同样的反应。如果你强烈认同某种政治意识形态（正如我们刚说的那套过程），别人挑战你的信念时你就会感觉受威胁。你会真切地感到压力；情绪上像刚被人扇了一巴掌。多数人不会用“求真”的方式去分析情绪，于是很容易困在回音室里，对那些伤害自己和他人的说法越陷越深。如果你在宗教家庭长大又没有独立思考，你会攻击任何威胁你那小泡泡里心理安全的人。当你无意识地把自己当成律师、玩家，或某种“不会采取行动去过更好生活的人”，同样的事也会发生。",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "threatened",
+"pos": "adj.",
+"trs": "受到威胁的",
+"evidence": "feels threatened"
+},
+{
+"itemType": "word",
+"term": "echo",
+"pos": "n.",
+"trs": "回声（echo chamber：回音室）",
+"evidence": "echo chambers"
+},
+{
+"itemType": "word",
+"term": "double",
+"pos": "v.",
+"trs": "加倍坚持（double down：越押越大）",
+"evidence": "double down on claims"
+},
+{
+"itemType": "word",
+"term": "bubble",
+"pos": "n.",
+"trs": "小圈子；信息泡泡",
+"evidence": "within that little bubble"
+},
+{
+"itemType": "phrase",
+"term": "fight or flight",
+"pos": "",
+"trs": "战或逃反应",
+"evidence": "fight or flight"
+}
+],
+"grammarPlan": [
+{
+"title": "抓住两次 When 的对照",
+"quote": "When your body feels threatened, you go into fight or flight. When your identity feels threatened, the same thing happens.",
+"explanation": "常见误读：只当举例；正确理解：两句并列对照，强调“身份受威胁=身体受威胁”同级反应。"
+}
+]
+}
+}
+]
+},
+{
+"sectionTitle": "IV – The life you want lies within a specific level of mind",
+"paragraphs": [
+{
+"englishText": "The mind evolves through predictable stages over time. When you’re born, you’re like a little survival sponge that absorbs whatever beliefs you can (which are heavily dictated by your culture) so that you can feel safe and secure. And if you don’t be careful, your mind may crystalize and it may make it difficult to live a meaningful life.",
+"chineseText": "人的心智会随着时间按可预测的阶段发展。你刚出生时像一块“生存海绵”，会吸收能吸收的各种信念（而这些在很大程度上由文化决定），好让你觉得安全、有依靠。但如果你不小心，你的心智可能会“结晶定型”，从而让你更难过上有意义的生活。",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "evolves",
+"pos": "v.",
+"trs": "演化；发展",
+"evidence": "The mind evolves"
+},
+{
+"itemType": "word",
+"term": "predictable",
+"pos": "adj.",
+"trs": "可预测的",
+"evidence": "predictable stages"
+},
+{
+"itemType": "word",
+"term": "dictated",
+"pos": "v.",
+"trs": "支配；决定",
+"evidence": "heavily dictated by your culture"
+},
+{
+"itemType": "word",
+"term": "crystalize",
+"pos": "v.",
+"trs": "凝固成型；定型",
+"evidence": "mind may crystalize"
+}
+]
+}
+},
+{
+"englishText": "This has been documented enough in models like Maslow’s Hierarchy, Greuter’s stages of ego development, and Spiral Dynamics, each building off of one another, but it’s also not difficult to observe in society. I’ve talked about these many times, and synthesized them into my own Human 3.0 model, but here’s the 80/20 of the 9 stages of ego development as a refresher (because repetition helps reveal things you didn’t notice before, and there are new people reading these letters):",
+"chineseText": "类似的现象早已在马斯洛需求层次、格鲁特的自我发展阶段、螺旋动力学等模型中被充分记录，这些模型彼此承接；同时在社会中也不难观察到。我以前讲过很多次，并把它们整合成我自己的 Human 3.0 模型。这里先用“二八法则”快速复习一下自我发展九阶段（因为重复能让你发现之前没注意到的点，而且也有新读者加入）：",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "documented",
+"pos": "v.",
+"trs": "有记录；被论证过",
+"evidence": "has been documented enough"
+},
+{
+"itemType": "word",
+"term": "models",
+"pos": "n.",
+"trs": "模型；框架",
+"evidence": "models like Maslow’s Hierarchy"
+},
+{
+"itemType": "word",
+"term": "synthesized",
+"pos": "v.",
+"trs": "综合整合",
+"evidence": "synthesized them into"
+},
+{
+"itemType": "phrase",
+"term": "build off of",
+"pos": "",
+"trs": "在…基础上发展",
+"evidence": "each building off of one another"
+}
+]
+}
+},
+{
+"englishText": "Impulsive — No separation between impulse and action. Black and white thinking. I.e. A toddler hits when angry because the feeling and the behavior are the same thing. Self-Protective — The world is dangerous and you learn to look out for yourself. I.e. A kid learns to hide report cards, lie about chores, and figure out what adults want to hear. Conformist — You are your group and its rules feel like reality itself. I.e. Someone who genuinely cannot fathom why anyone would vote differently than their family or group.",
+"chineseText": "冲动型——冲动和行动之间没有分隔，非黑即白。比如幼儿生气就打人，因为情绪和行为在他那里是一回事。自我保护型——世界很危险，你学会自保。比如孩子学会藏成绩单、在家务上撒谎、揣摩大人想听什么。从众型——你就是你的群体，群体规则像现实本身一样不可质疑。比如有人真心无法理解：为什么会有人投票和家人或圈子不一样。",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "impulse",
+"pos": "n.",
+"trs": "冲动",
+"evidence": "between impulse and action"
+},
+{
+"itemType": "word",
+"term": "toddler",
+"pos": "n.",
+"trs": "幼儿",
+"evidence": "A toddler hits"
+},
+{
+"itemType": "word",
+"term": "chores",
+"pos": "n.",
+"trs": "家务",
+"evidence": "lie about chores"
+},
+{
+"itemType": "word",
+"term": "fathom",
+"pos": "v.",
+"trs": "理解；想明白",
+"evidence": "cannot fathom why"
+}
+]
+}
+},
+{
+"englishText": "Self-Aware — You notice you have an inner life that doesn’t match the exterior. I.e. Sitting in church and realizing you’re not sure you believe what everyone around you seems to believe, but not knowing what to do with that feeling yet. Conscientious — You build your own system of principles and hold yourself accountable to them. I.e. Leaving your family’s religion after careful study and adopting a personal philosophy you can defend, or building a career plan with clear milestones because you believe the right effort yields the right results.",
+"chineseText": "自我觉察型——你注意到自己的内在世界与外在表现并不一致。比如坐在教堂里突然发现：你并不确定自己是否真的相信周围人所相信的东西，但还不知道怎么处理那种感觉。尽责型——你建立一套属于自己的原则体系，并对它负责。比如经过认真研究后离开家庭宗教，转而采纳一套你能自圆其说的人生哲学；或者制定有清晰里程碑的职业规划，因为你相信对的努力会带来对的结果。",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "exterior",
+"pos": "n.",
+"trs": "外在表现；表面",
+"evidence": "match the exterior"
+},
+{
+"itemType": "word",
+"term": "accountable",
+"pos": "adj.",
+"trs": "需要负责的；对…负责",
+"evidence": "hold yourself accountable"
+},
+{
+"itemType": "word",
+"term": "milestones",
+"pos": "n.",
+"trs": "里程碑",
+"evidence": "clear milestones"
+},
+{
+"itemType": "word",
+"term": "yields",
+"pos": "v.",
+"trs": "产生；带来",
+"evidence": "effort yields the right results"
+}
+]
+}
+},
+{
+"englishText": "Individualist — You see that your principles were shaped by context and start holding them more loosely. I.e. Realizing your political views have more to do with where you grew up than objective truth, or noticing that your ambitious career goals were really about earning your father’s approval. Strategist — You work with systems while aware of your own involvement in them. I.e. Leading an organization while actively questioning your own blind spots, or engaging in politics knowing your perspective is partial and shaped by bias you can’t fully see.",
+"chineseText": "个人主义型——你看见自己的原则受情境塑造，于是开始更松弛地握住它们。比如意识到你的政治观点更多来自成长环境，而非所谓客观真理；或发现你雄心勃勃的职业目标，其实是为了赢得父亲认可。战略家型——你能与系统共事，同时清楚自己也在系统之中。比如带领组织时主动质疑自己的盲点；或参与政治时明白：你的视角并不完整，也被你看不全的偏见塑形。",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "context",
+"pos": "n.",
+"trs": "情境；背景",
+"evidence": "shaped by context"
+},
+{
+"itemType": "word",
+"term": "loosely",
+"pos": "adv.",
+"trs": "不那么死抓；更松一点",
+"evidence": "holding them more loosely"
+},
+{
+"itemType": "word",
+"term": "blind",
+"pos": "adj.",
+"trs": "盲的（blind spots：盲点）",
+"evidence": "your own blind spots"
+},
+{
+"itemType": "word",
+"term": "partial",
+"pos": "adj.",
+"trs": "片面的；不完整的",
+"evidence": "your perspective is partial"
+}
+]
+}
+},
+{
+"englishText": "Construct-Aware — You see all frameworks, including your identity, as useful fictions. I.e. Holding your spiritual beliefs with metaphorically not literally, knowing the map is not the territory, or watching yourself play the role of “founder” or “thought leader” with a kind of gentle amusement. Unitive — Separation between self and life dissolves. I.e. Work, rest, and play feel like the same thing. There’s no one left who needs to become something, just presence responding to what arises.",
+"chineseText": "建构觉察型——你把所有框架（包括身份）都看作有用的“虚构”。比如用隐喻而不是字面去持守灵性信念，明白“地图不是领土”；或者带着温柔的幽默看自己扮演“创始人”“思想领袖”的角色。合一型——自我与生活的分隔消融。比如工作、休息、玩乐像同一件事；不再有一个人需要“成为某种东西”，只剩下对当下发生之事的在场回应。",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "frameworks",
+"pos": "n.",
+"trs": "框架；体系",
+"evidence": "all frameworks"
+},
+{
+"itemType": "word",
+"term": "metaphorically",
+"pos": "adv.",
+"trs": "以隐喻方式",
+"evidence": "metaphorically not literally"
+},
+{
+"itemType": "word",
+"term": "territory",
+"pos": "n.",
+"trs": "现实本体（对照 map）",
+"evidence": "the map is not the territory"
+},
+{
+"itemType": "word",
+"term": "dissolves",
+"pos": "v.",
+"trs": "消融；消解",
+"evidence": "Separation ... dissolves"
+}
+]
+}
+},
+{
+"englishText": "For most people reading this, I would assume you hover between 4 and 8, which is a huge gap. Those closer to 8 are reading this are doing so to either learn something or pass time. Those closer to 4 are really looking for a change. You feel like you are meant for more, but you can’t make sense of everything yet, because there’s obviously a lot at play. The good thing is, it doesn’t really matter what stage you are in, because moving through any of them follows a pattern.",
+"chineseText": "对大多数读者，我猜你大概徘徊在第 4 到第 8 阶段之间——跨度很大。更接近 8 的人读它，要么为了学点东西，要么打发时间；更接近 4 的人是真在找改变。你觉得自己应该不止于此，却还理不清全貌，因为显然牵涉因素太多。好消息是：你在哪个阶段其实没那么重要，因为穿越任何阶段都有相似的路径模式。",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "hover",
+"pos": "v.",
+"trs": "徘徊；游移",
+"evidence": "you hover between 4 and 8"
+},
+{
+"itemType": "word",
+"term": "gap",
+"pos": "n.",
+"trs": "差距；跨度",
+"evidence": "which is a huge gap"
+},
+{
+"itemType": "phrase",
+"term": "at play",
+"pos": "",
+"trs": "在起作用；在运作",
+"evidence": "a lot at play"
+}
+]
+}
+}
+]
+},
+{
+"sectionTitle": "V – Intelligence is the ability to get what you want out of life",
+"paragraphs": [
+{
+"englishText": "The only real test of intelligence is if you get what you want out of life. – Naval Ravikant",
+"chineseText": "衡量智力唯一真正的标准，就是你能不能从生活里得到你想要的东西。——纳瓦尔·拉维坎特",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "test",
+"pos": "n.",
+"trs": "检验标准",
+"evidence": "real test of intelligence"
+}
+]
+}
+},
+{
+"englishText": "There is a formula for success. One ingredient is agency. One ingredient is opportunity (which many people like to mistake as “privilege” - because they the other ingredients). The last ingredient is intelligence. If you have high agency but low opportunity, it doesn’t matter how likely you are to act toward a goal, because it isn’t a goal that will bear much fruit. If you have opportunity and agency but low intelligence, then you will never be fully able to benefit from that opportunity.",
+"chineseText": "成功是有配方的。一个成分是能动性（agency）。一个成分是机会（opportunity）——很多人喜欢把它误当成“特权”，因为他们忽略了其他成分。最后一个成分是智力。如果你能动性很强但机会很少，你再愿意行动也意义不大，因为那不是个能结出多少果实的目标；如果你有机会也肯行动，但智力不足，你也无法真正把机会转化成收益。",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "formula",
+"pos": "n.",
+"trs": "公式；配方",
+"evidence": "a formula for success"
+},
+{
+"itemType": "word",
+"term": "ingredient",
+"pos": "n.",
+"trs": "成分；要素",
+"evidence": "One ingredient is"
+},
+{
+"itemType": "word",
+"term": "agency",
+"pos": "n.",
+"trs": "能动性；掌控感与行动力",
+"evidence": "One ingredient is agency."
+},
+{
+"itemType": "phrase",
+"term": "bear much fruit",
+"pos": "",
+"trs": "结出成果；有回报",
+"evidence": "will bear much fruit"
+}
+],
+"grammarPlan": [
+{
+"title": "看清两组 If 的对比结论",
+"quote": "If you have high agency but low opportunity... If you have opportunity and agency but low intelligence...",
+"explanation": "常见误读：两句都在说“努力没用”；正确理解：分别指出缺机会/缺智力会卡住结果。"
+}
+]
+}
+},
+{
+"englishText": "First, we’ve talked about agency before here. In terms of opportunity, I can’t tell you to change your physical location, but if you don’t see the abundance of digital opportunity right in front of you, I don’t know what to tell you. With that said, I want to focus on what intelligence is in the context of these two other ingredients and this letter.",
+"chineseText": "首先，能动性我们之前讲过。至于机会，我没法建议你立刻换个地理位置；但如果你连眼前大量的数字化机会都看不见，那我也不知道还能怎么说。话虽如此，我想把重点放在：在这封信以及另外两个要素的语境里，“智力”到底指什么。",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "abundance",
+"pos": "n.",
+"trs": "大量；充足",
+"evidence": "the abundance of digital opportunity"
+},
+{
+"itemType": "word",
+"term": "context",
+"pos": "n.",
+"trs": "语境；背景框架",
+"evidence": "in the context of"
+},
+{
+"itemType": "phrase",
+"term": "With that said",
+"pos": "",
+"trs": "话虽如此；不过",
+"evidence": "With that said"
+}
+]
+}
+},
+{
+"englishText": "Cybernetics comes from the greek word kybernetikos which means “to steer” or “good at steering.” It’s also known as “the art of getting what you want.” So, if Naval’s definition of intelligence is getting what you want out of life, understanding cybernetics helps you do that much faster.",
+"chineseText": "Cybernetics（控制论）来自希腊词 kybernetikos，意思是“掌舵”或“善于掌舵”。它也被称为“得到你想要之物的艺术”。所以，如果纳瓦尔把智力定义为“得到你想要的生活”，理解控制论会让你更快做到。",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "steer",
+"pos": "v.",
+"trs": "掌舵；引导方向",
+"evidence": "means “to steer”"
+},
+{
+"itemType": "word",
+"term": "art",
+"pos": "n.",
+"trs": "技艺；方法论",
+"evidence": "the art of getting"
+},
+{
+"itemType": "word",
+"term": "definition",
+"pos": "n.",
+"trs": "定义",
+"evidence": "definition of intelligence"
+}
+]
+}
+},
+{
+"englishText": "Cybernetics illustrates the properties of intelligent systems. To have a goal. Act toward that goal. Sense where you are. Compare it to the goal. And act again based on that feedback. You can judge intelligence based on the system’s ability to iterate and persist with trial and error. A ship blown off course that corrects toward its destination. A thermostat sensing a change in heat and turning on. The pancreas excreting insulin after blood glucose spikes.",
+"chineseText": "控制论展示了“智能系统”的一些特征：先有目标；朝目标行动；感知自己在哪；与目标对照；再依据反馈继续行动。你可以用系统“迭代并在试错中坚持”的能力来判断智力：被吹离航线的船会修正方向回到目的地；恒温器感知温度变化就启动；胰腺在血糖飙升后分泌胰岛素。",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "illustrates",
+"pos": "v.",
+"trs": "说明；展示",
+"evidence": "Cybernetics illustrates"
+},
+{
+"itemType": "word",
+"term": "iterate",
+"pos": "v.",
+"trs": "迭代；不断循环改进",
+"evidence": "ability to iterate"
+},
+{
+"itemType": "word",
+"term": "persist",
+"pos": "v.",
+"trs": "坚持；持续",
+"evidence": "iterate and persist"
+},
+{
+"itemType": "word",
+"term": "excreting",
+"pos": "v.",
+"trs": "分泌；排出",
+"evidence": "pancreas excreting insulin"
+}
+]
+}
+},
+{
+"englishText": "What does this have to do with getting what you want out of life? Everything. Acting, sensing, comparing, and understanding the system from a meta-perspective is fundamental to high intelligence. High intelligence is the ability to iterate, persist, and understand the big picture. The mark of low intelligence is the inability to learn from your mistakes.",
+"chineseText": "这和“得到你想要的生活”有什么关系？关系重大。行动、感知、对照，并从更高层视角理解系统，是高智力的基础。高智力就是能迭代、能坚持、还能把全局看明白；低智力的标志，则是无法从错误中学习。",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "meta-perspective",
+"pos": "n.",
+"trs": "更高一层的视角；俯视视角",
+"evidence": "from a meta-perspective"
+},
+{
+"itemType": "word",
+"term": "fundamental",
+"pos": "adj.",
+"trs": "根本的；基础性的",
+"evidence": "is fundamental to"
+},
+{
+"itemType": "word",
+"term": "mark",
+"pos": "n.",
+"trs": "标志；特征",
+"evidence": "The mark of low intelligence"
+}
+]
+}
+},
+{
+"englishText": "Low-intelligence people get stuck on problems rather than solving them. They hit a roadblock and quit. Like a writer who fails to build a readership and quits because they lack the ability to try new things, experiment, and figure out a process that works for them (to think that there isn’t an effective process you can create is verifiably false, no matter your limiting beliefs, hence being low intelligence.)",
+"chineseText": "低智力的人会卡在问题上，而不是去解决它。他们撞上障碍就退出。就像一个作者没能建立读者群，于是放弃，因为他缺乏尝试新东西、做实验、摸索出适合自己的流程的能力（认为“你不可能打造出有效流程”这种想法，是可以被验证为错误的——无论你有什么限制性信念，因此这恰恰是低智力的表现）。",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "roadblock",
+"pos": "n.",
+"trs": "障碍；拦路石",
+"evidence": "hit a roadblock"
+},
+{
+"itemType": "word",
+"term": "readership",
+"pos": "n.",
+"trs": "读者群",
+"evidence": "build a readership"
+},
+{
+"itemType": "word",
+"term": "experiment",
+"pos": "v.",
+"trs": "尝试实验；试错",
+"evidence": "try new things, experiment"
+},
+{
+"itemType": "word",
+"term": "verifiably",
+"pos": "adv.",
+"trs": "可被验证地；确凿地",
+"evidence": "is verifiably false"
+}
+]
+}
+},
+{
+"englishText": "High intelligence is realizing any problem can be solved on a large enough timescale. The reality is that you can achieve any goal you set your mind to. This isn’t something that can be disproven within reason. Intelligence is realizing that there is a series of choices you can make which lead to achieving the goal you want. You understand that ideas are hierarchical and that you can’t go from papyrus to Google docs in one fell swoop.",
+"chineseText": "高智力在于明白：只要时间尺度足够大，任何问题都能被解决。现实是，你几乎可以达成任何你真正下定决心要实现的目标——在合理范围内，这很难被反证。智力也意味着你能看到：有一连串选择会把你带到想要的目标。你明白观念是分层的，不可能一口气从莎草纸跳到 Google Docs。",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "timescale",
+"pos": "n.",
+"trs": "时间尺度",
+"evidence": "on a large enough timescale"
+},
+{
+"itemType": "word",
+"term": "disproven",
+"pos": "v.",
+"trs": "被证伪",
+"evidence": "can be disproven"
+},
+{
+"itemType": "word",
+"term": "hierarchical",
+"pos": "adj.",
+"trs": "层级化的",
+"evidence": "ideas are hierarchical"
+},
+{
+"itemType": "phrase",
+"term": "in one fell swoop",
+"pos": "",
+"trs": "一口气；一下子",
+"evidence": "in one fell swoop"
+}
+]
+}
+},
+{
+"englishText": "Even if that goal is impossible right now, you simply don’t have the resources – which may be invented over the next few years – to achieve that thing. When I talk about “goals,” and as I will continue repeating, I am not speaking from the typical lens of self-help, although that’s a helpful lens to adopt at times. I am speaking from the lens of teleology or the Greek kosmos – that everything serves a purpose. That everything is a part of a greater whole.",
+"chineseText": "即便那个目标眼下不可能，也只是因为你还缺资源——而这些资源可能在未来几年被创造出来。当我谈“目标”时，而且我会不断重复：我不是从典型的自助鸡汤视角在说，虽然那种视角有时也有用。我是从“目的论”或希腊的 kosmos 视角在说：万事皆有其用，万物都是更大整体的一部分。",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "resources",
+"pos": "n.",
+"trs": "资源",
+"evidence": "don’t have the resources"
+},
+{
+"itemType": "word",
+"term": "typical",
+"pos": "adj.",
+"trs": "典型的；常见的",
+"evidence": "typical lens of self-help"
+},
+{
+"itemType": "word",
+"term": "teleology",
+"pos": "n.",
+"trs": "目的论",
+"evidence": "lens of teleology"
+},
+{
+"itemType": "word",
+"term": "purpose",
+"pos": "n.",
+"trs": "目的；意义",
+"evidence": "everything serves a purpose"
+}
+]
+}
+},
+{
+"englishText": "Goals determine how you see the world. Goals determine what you consider “success” or “failure.” You can try to “enjoy the journey,” but if you pursue the wrong goal, you will not enjoy it. Your mind is the operating system for reality. That system is composed of goals. For most people, those goals are assigned to them. Programmed like lines of code in your psyche. Go to school. Get the job. Get offended. Play victim. Retire at 65. A known path that doesn’t work.",
+"chineseText": "目标决定你如何看世界，也决定你把什么当作“成功”或“失败”。你可以努力“享受过程”，但如果追的是错目标，你根本享受不了。你的心智是现实的操作系统，而这个系统由目标组成。对大多数人来说，目标是被分配的，像代码一样写进心理：上学、找工作、动不动就被冒犯、扮受害者、65 岁退休——一条看似熟悉却行不通的路。",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "determine",
+"pos": "v.",
+"trs": "决定",
+"evidence": "Goals determine"
+},
+{
+"itemType": "word",
+"term": "operating",
+"pos": "adj.",
+"trs": "操作系统的（operating system）",
+"evidence": "operating system for reality"
+},
+{
+"itemType": "word",
+"term": "assigned",
+"pos": "v.",
+"trs": "被分配；被指定",
+"evidence": "goals are assigned to them"
+},
+{
+"itemType": "word",
+"term": "psyche",
+"pos": "n.",
+"trs": "内心；心理系统",
+"evidence": "code in your psyche"
+}
+]
+}
+},
+{
+"englishText": "To become more intelligent, you must: Reject the known path. Dive into the unknown. Set new, higher goals to expand your mind. Embrace the chaos and allow for growth. Study the generalized principles of nature. Become a deep generalist. That leads us into the next section perfectly.",
+"chineseText": "要变得更聪明，你得：拒绝那条已知的路；跳进未知；设定更新、更高的目标来扩展心智；拥抱混乱并允许成长发生；学习自然界更一般性的规律；成为深度通才。这样正好引出下一节。",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "reject",
+"pos": "v.",
+"trs": "拒绝",
+"evidence": "Reject the known path."
+},
+{
+"itemType": "word",
+"term": "embrace",
+"pos": "v.",
+"trs": "拥抱；接纳",
+"evidence": "Embrace the chaos"
+},
+{
+"itemType": "word",
+"term": "generalist",
+"pos": "n.",
+"trs": "通才；广博型人才",
+"evidence": "Become a deep generalist."
+}
+]
+}
+}
+]
+},
+{
+"sectionTitle": "VI – How to launch into a completely new life (in 1 day)",
+"paragraphs": [
+{
+"englishText": "The best periods of my life always came after a period of getting absolutely fed up with the lack of progress I was making. How do you dig into your mind? How do you become aware of your conditioning? How do you reach profound insights and truths that change the trajectory of your life? Through the simple, but often painful act of questioning.",
+"chineseText": "我人生里最好的阶段，总是在我对自己毫无进展彻底受够之后才到来。怎么深入自己的内心？怎么觉察自己的条件化？怎么抵达那些足以改变人生轨迹的深刻洞见与真相？靠的是一个很简单、却常常很痛的动作：提问。",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "fed",
+"pos": "adj.",
+"trs": "受够的（fed up）",
+"evidence": "absolutely fed up"
+},
+{
+"itemType": "word",
+"term": "conditioning",
+"pos": "n.",
+"trs": "条件化；习得模式",
+"evidence": "aware of your conditioning"
+},
+{
+"itemType": "word",
+"term": "trajectory",
+"pos": "n.",
+"trs": "轨迹；走向",
+"evidence": "trajectory of your life"
+},
+{
+"itemType": "phrase",
+"term": "dig into",
+"pos": "",
+"trs": "深挖；深入探索",
+"evidence": "dig into your mind"
+}
+]
+}
+},
+{
+"englishText": "Something that so few people do, and you can tell by how they speak or give their thoughts on a specific topic. Questioning is thinking, and very few people do it. I want to give you a comprehensive protocol that you can use every year to reset your life and launch into a season of intense progress. This protocol helps you ask the right questions.",
+"chineseText": "而真正这么做的人少得可怜——从他们说话的方式、以及对具体话题的表达，你就能看出来。提问就是思考，但大多数人并不思考。我想给你一套每年都能用的完整流程，让你重置人生、进入一个高速进步的阶段；它会帮你问出正确的问题。",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "specific",
+"pos": "adj.",
+"trs": "具体的",
+"evidence": "a specific topic"
+},
+{
+"itemType": "word",
+"term": "reset",
+"pos": "v.",
+"trs": "重置",
+"evidence": "reset your life"
+},
+{
+"itemType": "word",
+"term": "intense",
+"pos": "adj.",
+"trs": "强烈的；高强度的",
+"evidence": "intense progress"
+}
+]
+}
+},
+{
+"englishText": "These questions will cover the macro to the micro: where you want to be, what you need to do to get there, and what you can do immediately to start moving the needle toward that reality. This will require one full day to complete, so I recommend you follow along with the exact protocol. You will need a pen, paper, and an open mind.",
+"chineseText": "这些问题会从宏观到微观全覆盖：你想去哪里、你要做什么才能到那儿，以及你现在立刻能做什么来真正推进现实朝那个方向移动。完成它需要整整一天，所以我建议你严格按流程来。你需要一支笔、一张纸，以及一颗愿意敞开的心。",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "macro",
+"pos": "n.",
+"trs": "宏观层面",
+"evidence": "cover the macro to the micro"
+},
+{
+"itemType": "word",
+"term": "immediately",
+"pos": "adv.",
+"trs": "立刻；马上",
+"evidence": "do immediately"
+},
+{
+"itemType": "word",
+"term": "exact",
+"pos": "adj.",
+"trs": "精确的；严格照着的",
+"evidence": "the exact protocol"
+},
+{
+"itemType": "phrase",
+"term": "moving the needle",
+"pos": "",
+"trs": "推动实质进展",
+"evidence": "start moving the needle"
+}
+]
+}
+},
+{
+"englishText": "When I observe patterns in people who successfully flip their identity, it happens fast after a build up of tension. Specifically, I’ve noticed 3 phases that people then to go through. Dissonance – They feel like they don’t belong in their current life, and become sufficiently fed up with their lack of progress. Uncertainty – They don’t know what comes next, so they either experiment or get lost and feel worse. Discovery – They discover what they want to pursue and make 6 years of progress in 6 months.",
+"chineseText": "我观察那些成功“翻转身份”的人时发现：在一段张力积累之后，改变往往来得很快。具体来说，我注意到人们通常会经历三个阶段。失调——他们感觉自己不属于现在的生活，对没有进展的状态受够了。不确定——他们不知道接下来该怎样，于是要么尝试探索，要么迷失并变得更糟。发现——他们找到自己真正想追的方向，然后在 6 个月里做出像 6 年那样的进展。",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "observe",
+"pos": "v.",
+"trs": "观察",
+"evidence": "When I observe patterns"
+},
+{
+"itemType": "word",
+"term": "flip",
+"pos": "v.",
+"trs": "翻转；彻底改写",
+"evidence": "flip their identity"
+},
+{
+"itemType": "word",
+"term": "tension",
+"pos": "n.",
+"trs": "张力；压力累积",
+"evidence": "build up of tension"
+},
+{
+"itemType": "word",
+"term": "Dissonance",
+"pos": "n.",
+"trs": "失调；不协调感",
+"evidence": "Dissonance –"
+}
+]
+}
+},
+{
+"englishText": "So, our goal with this protocol is to help you reach the point of dissonance, navigate through uncertainty, and discover what it truly is that you want to achieve, so much so that the clarity is overwhelming and distractions no longer hold their weight. This protocol is structured so that it can be completed in one day.",
+"chineseText": "所以这套流程的目标，是帮你抵达“失调”的临界点，穿过“不确定”，并发现你真正想达成的是什么——清晰到让人震撼，诱惑与分心再也没有分量。这套流程的结构也保证你能在一天内完成。",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "navigate",
+"pos": "v.",
+"trs": "穿越；应对并前进",
+"evidence": "navigate through uncertainty"
+},
+{
+"itemType": "word",
+"term": "overwhelming",
+"pos": "adj.",
+"trs": "压倒性的；强烈到无法忽视",
+"evidence": "clarity is overwhelming"
+},
+{
+"itemType": "word",
+"term": "distractions",
+"pos": "n.",
+"trs": "分心事物",
+"evidence": "distractions no longer"
+},
+{
+"itemType": "phrase",
+"term": "hold their weight",
+"pos": "",
+"trs": "还算数；还有影响力",
+"evidence": "no longer hold their weight"
+}
+]
+}
+},
+{
+"englishText": "In the morning, you do a psychological excavation to uncover your own hidden motives. During the day, you prompt yourself with interrupts to keep you out of autopilot and contemplate your life. At night, you synthesize the insights into a direction you will start to move in tomorrow. I cannot guarantee that this will work for everyone, because I cannot guarantee that everyone reading this is in the right chapter of their own story that would make these points impactful. You can’t place the climax at the start of the book and expect it to be interesting.",
+"chineseText": "早上，你做一次心理“挖掘”，找出自己隐藏的动机。白天，你用一些打断点来提醒自己，避免进入自动驾驶，并继续沉思自己的人生。晚上，你把洞见整合成一个方向，明天就开始朝它走。我无法保证它对所有人都有效，因为我也无法保证每位读者都正处在人生故事里“能让这些观点产生冲击力”的章节。你不可能把高潮放在开头，还指望整本书依然精彩。",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "excavation",
+"pos": "n.",
+"trs": "挖掘；深挖",
+"evidence": "psychological excavation"
+},
+{
+"itemType": "word",
+"term": "motives",
+"pos": "n.",
+"trs": "动机",
+"evidence": "hidden motives"
+},
+{
+"itemType": "word",
+"term": "autopilot",
+"pos": "n.",
+"trs": "自动驾驶（比喻：无意识惯性）",
+"evidence": "out of autopilot"
+},
+{
+"itemType": "word",
+"term": "synthesize",
+"pos": "v.",
+"trs": "综合整合",
+"evidence": "synthesize the insights"
+}
+],
+"grammarPlan": [
+{
+"title": "别被 because 后面长句带跑",
+"quote": "I cannot guarantee that this will work for everyone, because I cannot guarantee that everyone reading this is in the right chapter of their own story...",
+"explanation": "常见误读：以为作者否定方法本身；正确理解：因为“时机章节”不同，影响力才不同。"
+}
+]
+}
+}
+]
+},
+{
+"sectionTitle": "Part 1) Morning – Psychological Excavation – Vision & Anti-Vision",
+"paragraphs": [
+{
+"englishText": "First we must create a new frame, or lens of perception, for your mind to operate from. This is like creating a new shell, leaving your old one, and slowly growing into it over time. It won’t feel like it fits at first. That’s a good thing. Set aside 15-30 minutes (the length of one YouTube video... you can do it) to think about and answer these questions. Do not attempt to outsource this contemplation to AI. I want you to break past the limiter that is on your mind. If you can’t answer these immediately, come back to them later.",
+"chineseText": "首先，我们得为你的心智打造一个新的框架——一种新的感知镜头。就像长出一副新壳、离开旧壳，然后在时间里慢慢长进新壳里。刚开始你会觉得不合身，这反而是好事。请专门留出 15–30 分钟（差不多一条 YouTube 视频的长度……你做得到）去思考并回答这些问题。别试图把这种沉思外包给 AI。我希望你突破头脑里的那道“限速器”。如果你一时答不上来，晚点再回来补。",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "frame",
+"pos": "n.",
+"trs": "框架；视角",
+"evidence": "create a new frame"
+},
+{
+"itemType": "word",
+"term": "operate",
+"pos": "v.",
+"trs": "运作；运行",
+"evidence": "mind to operate from"
+},
+{
+"itemType": "word",
+"term": "outsource",
+"pos": "v.",
+"trs": "外包；把…交给别人做",
+"evidence": "outsource this contemplation"
+},
+{
+"itemType": "word",
+"term": "limiter",
+"pos": "n.",
+"trs": "限制器；限速器（比喻）",
+"evidence": "the limiter that is on your mind"
+},
+{
+"itemType": "phrase",
+"term": "Set aside",
+"pos": "",
+"trs": "专门留出",
+"evidence": "Set aside 15-30 minutes"
+}
+]
+}
+},
+{
+"englishText": "What is the dull and persistent dissatisfaction you’ve learned to live with? Not the deep suffering but what you’ve learned to tolerate. (If you don’t hate it, you will tolerate it) What do you complain about repeatedly but never actually change? Write down the three complaints you’ve voiced most often in the past year. For each complaint: What would someone who watched your behavior (not your words) conclude that you actually want? What truth about your current life would be unbearable to admit to someone you deeply respect?",
+"chineseText": "你习惯性忍受的那种沉闷、持续的不满足是什么？不是深重的痛苦，而是你已经学会容忍的东西。（你不讨厌它，就会容忍它。）你反复抱怨却从来没真正改变的是什么？写下你过去一年说得最多的三条抱怨。对每一条抱怨：如果有人只看你的行为（而不是听你说），他会得出结论：你真正想要的是什么？你现在生活里有什么真相，是你难以对一个你非常尊敬的人坦白的？",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "dull",
+"pos": "adj.",
+"trs": "沉闷的；乏味但磨人的",
+"evidence": "dull and persistent dissatisfaction"
+},
+{
+"itemType": "word",
+"term": "persistent",
+"pos": "adj.",
+"trs": "持续的；挥之不去的",
+"evidence": "dull and persistent"
+},
+{
+"itemType": "word",
+"term": "tolerate",
+"pos": "v.",
+"trs": "容忍；忍受",
+"evidence": "learned to tolerate"
+},
+{
+"itemType": "word",
+"term": "unbearable",
+"pos": "adj.",
+"trs": "难以承受的",
+"evidence": "would be unbearable to admit"
+}
+]
+}
+},
+{
+"englishText": "Those questions are meant to make you aware of the pain in your current life. Now, we need to turn those into what I call an “anti-vision,” which is a brutal awareness of the life you do not want to live. That way, you can use that negative energy to aim your efforts in a positive direction and act from a place of intrinsic motivation. If absolutely nothing changes for the next five years, describe an average Tuesday. Where do you wake up? What does your body feel like? What’s the first thing you think about? Who’s around you? What do you do between 9am and 6pm? How do you feel at 10pm?",
+"chineseText": "这些问题是为了让你看清当下生活里的痛点。接下来，我们要把它们转化成我称之为“反愿景（anti-vision）”的东西——一种对“你绝不想过的生活”的残酷清醒。这样你就能把那股负能量用来把努力对准正方向，并从内在动机出发行动。假设未来五年毫无改变，请描述一个普通的周二：你在哪醒来？身体是什么感觉？你想到的第一件事是什么？身边都有谁？早上 9 点到下午 6 点你在做什么？晚上 10 点你是什么心情？",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "brutal",
+"pos": "adj.",
+"trs": "残酷但真实的",
+"evidence": "a brutal awareness"
+},
+{
+"itemType": "word",
+"term": "intrinsic",
+"pos": "adj.",
+"trs": "内在的；内驱的",
+"evidence": "intrinsic motivation"
+},
+{
+"itemType": "word",
+"term": "aim",
+"pos": "v.",
+"trs": "对准；瞄准",
+"evidence": "aim your efforts"
+},
+{
+"itemType": "phrase",
+"term": "act from a place of",
+"pos": "",
+"trs": "从…出发去行动",
+"evidence": "act from a place of intrinsic motivation"
+}
+]
+}
+},
+{
+"englishText": "Now do it but for ten years. What have you missed? What opportunities closed? Who gave up on you? What do people say about you when you’re not in the room? You’re at the end of your life. You lived the safe version. You never broke the pattern. What was the cost? What did you never let yourself feel, try, or become?",
+"chineseText": "现在把时间拉到十年：你错过了什么？哪些机会彻底关上了？谁对你失望到放弃了？当你不在场时，人们会怎么评价你？想象你走到生命尽头：你过的是那个“最安全的版本”，你从没打破模式。代价是什么？有哪些感受、尝试或成为，你从未允许自己拥有？",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "opportunities",
+"pos": "n.",
+"trs": "机会",
+"evidence": "What opportunities closed?"
+},
+{
+"itemType": "word",
+"term": "pattern",
+"pos": "n.",
+"trs": "模式；旧循环",
+"evidence": "never broke the pattern"
+},
+{
+"itemType": "word",
+"term": "cost",
+"pos": "n.",
+"trs": "代价",
+"evidence": "What was the cost?"
+}
+]
+}
+},
+{
+"englishText": "Who in your life is already living the future you just described? Someone five, ten, twenty years ahead on the same trajectory? What do you feel when you think about becoming them? What identity would you have to give up to actually change? (”I am the type of person who...”) What would it cost you socially to no longer be that person? What is the most embarrassing reason you haven’t changed? The one that makes you sound weak, scared, or lazy rather than reasonable?",
+"chineseText": "你生活里谁已经在过你刚描述的那种未来？是不是有人在同一条轨迹上领先你五年、十年、二十年？想到自己可能变成他/她，你是什么感受？要真正改变，你得放弃怎样的身份认同？（“我是那种会……的人”）不再当那个人，在社交上你要付出什么代价？你迟迟没变的最尴尬原因是什么？那个听起来像是你软弱、害怕或懒惰，而不是“合理”的原因？",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "trajectory",
+"pos": "n.",
+"trs": "轨迹；走向",
+"evidence": "on the same trajectory"
+},
+{
+"itemType": "word",
+"term": "identity",
+"pos": "n.",
+"trs": "身份认同",
+"evidence": "What identity would you have to give up"
+},
+{
+"itemType": "word",
+"term": "socially",
+"pos": "adv.",
+"trs": "在社交层面",
+"evidence": "cost you socially"
+},
+{
+"itemType": "word",
+"term": "embarrassing",
+"pos": "adj.",
+"trs": "难堪的；尴尬的",
+"evidence": "most embarrassing reason"
+}
+]
+}
+},
+{
+"englishText": "If your current behavior is a form of self-protection, what exactly are you protecting? And what is that protection costing you? If you answered those truthfully, and if you are in the right chapter of your life, you will feel a deep sense of dis-ease and possibly disgust for how you are currently living. Now, we need to orient that energy in a positive direction. We need to create a minimum viable vision, because your vision is like a product. It starts out unclear, but with time and experience, it grows stronger and more potent.",
+"chineseText": "如果你现在的行为是一种自我保护，你究竟在保护什么？而这种保护又让你付出了什么？如果你诚实作答，并且你正处在人生里合适的章节，你会对自己当前的活法感到深深的不安，甚至反感。接下来我们要把这股能量转向积极的方向：做一个“最低可行愿景”（minimum viable vision）。因为愿景就像产品——一开始必然模糊，但随着时间与经验，它会变得更清晰、更有力量。",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "self-protection",
+"pos": "n.",
+"trs": "自我保护",
+"evidence": "a form of self-protection"
+},
+{
+"itemType": "word",
+"term": "truthfully",
+"pos": "adv.",
+"trs": "如实地；诚实地",
+"evidence": "answered those truthfully"
+},
+{
+"itemType": "word",
+"term": "dis-ease",
+"pos": "n.",
+"trs": "不适；隐隐的不安",
+"evidence": "a deep sense of dis-ease"
+},
+{
+"itemType": "word",
+"term": "potent",
+"pos": "adj.",
+"trs": "强劲有力的",
+"evidence": "stronger and more potent"
+}
+],
+"grammarPlan": [
+{
+"title": "注意两个 if 叠加才到结果",
+"quote": "If you answered those truthfully, and if you are in the right chapter of your life, you will feel a deep sense of dis-ease",
+"explanation": "常见误读：只满足一个条件就必然不安；正确理解：两条件都成立，才更可能触发强烈感受。"
+}
+]
+}
+},
+{
+"englishText": "Forget practicality for a minute. If you could snap your fingers and be living a different life in three years, not what’s realistic, what you actually want? What does an average Tuesday look like? Same level of detail as question 5. What would you have to believe about yourself for that life to feel natural rather than forced? Write the identity statement: “I am the type of person who...” What is one thing you would do this week if you were already that person? Answer all of those first thing in the morning tomorrow.",
+"chineseText": "先把“现实可行性”放一边一分钟。假如你打个响指，三年后就能过上另一种生活——别管现实不现实，你真正想要的是什么？一个普通周二会是什么样？细节程度跟第 5 题一样。你得对自己相信什么，才能让那种生活感觉自然、而不是硬撑？写下身份宣言：“我是那种会……的人。”如果你已经是那个人，这周你会做的一件事是什么？明天早上起床第一件事，把这些都答出来。",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "practicality",
+"pos": "n.",
+"trs": "现实可行性；实用性",
+"evidence": "Forget practicality"
+},
+{
+"itemType": "word",
+"term": "snap",
+"pos": "v.",
+"trs": "打响指",
+"evidence": "snap your fingers"
+},
+{
+"itemType": "word",
+"term": "forced",
+"pos": "adj.",
+"trs": "勉强的；硬撑出来的",
+"evidence": "natural rather than forced"
+},
+{
+"itemType": "phrase",
+"term": "first thing in the morning",
+"pos": "",
+"trs": "一早起床第一件事",
+"evidence": "first thing in the morning tomorrow"
+}
+]
+}
+}
+]
+},
+{
+"sectionTitle": "Part 2) Throughout The Day – Interrupting Autopilot – Breaking Unconscious Patterns",
+"paragraphs": [
+{
+"englishText": "These journaling exercises are cute, but we want real change. Frankly, that’s not going to happen if you don’t break the current unconscious patterns that are keeping you the same. Throughout the day, I want you to contemplate on everything you journaled in part one. Beyond that, I don’t want you to forget to contemplate. Please take this seriously. You aren’t going to change by doing the same thing for the rest of your life. You need to consciously force a pattern break.",
+"chineseText": "这些写日记练习挺可爱，但我们要的是“真改变”。说实话，如果你不打破那些让你保持原样的无意识模式，改变就不会发生。白天里，我希望你反复咀嚼第一部分写下的所有内容；除此之外，我更不希望你忘了去思考。请认真对待。你不可能靠余生一直做同样的事来改变自己。你需要有意识地强行打断旧模式。",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "journaling",
+"pos": "n.",
+"trs": "写日记式记录",
+"evidence": "journaling exercises"
+},
+{
+"itemType": "word",
+"term": "frankly",
+"pos": "adv.",
+"trs": "坦白说",
+"evidence": "Frankly"
+},
+{
+"itemType": "word",
+"term": "contemplate",
+"pos": "v.",
+"trs": "沉思；反复思量",
+"evidence": "I want you to contemplate"
+},
+{
+"itemType": "phrase",
+"term": "pattern break",
+"pos": "",
+"trs": "打断模式；破局",
+"evidence": "force a pattern break"
+}
+]
+}
+},
+{
+"englishText": "Take the time right now to create reminders or calendar events in your phone. Include the question in the reminder or event so that you can immediately start thinking about it. The more random and non-conflicting with your schedule there are, the better. 11:00am: What am I avoiding right now by doing what I’m doing? 1:30pm: If someone filmed the last two hours, what would they conclude I want from my life? 3:15pm: Am I moving toward the life I hate or the life I want?",
+"chineseText": "现在就花点时间在手机里创建提醒或日程事件。把问题直接写进提醒里，这样一弹出来你就能立刻开始想。时间越随机、越不跟日程冲突越好。11:00：我现在做这件事，其实是在逃避什么？1:30：如果有人拍了我过去两小时，他会得出结论：我想从生活里得到什么？3:15：我是在走向我讨厌的生活，还是我想要的生活？",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "reminders",
+"pos": "n.",
+"trs": "提醒",
+"evidence": "create reminders"
+},
+{
+"itemType": "word",
+"term": "immediately",
+"pos": "adv.",
+"trs": "立刻",
+"evidence": "immediately start thinking"
+},
+{
+"itemType": "word",
+"term": "non-conflicting",
+"pos": "adj.",
+"trs": "不冲突的",
+"evidence": "non-conflicting with your schedule"
+},
+{
+"itemType": "phrase",
+"term": "conclude I want",
+"pos": "",
+"trs": "推断我想要",
+"evidence": "conclude I want from my life"
+}
+]
+}
+},
+{
+"englishText": "5:00pm: What’s the most important thing I’m pretending isn’t important? 7:30pm: What did I do today out of identity protection rather than genuine desire? (Hint: it’s most things you do) 9:00pm: When did I feel most alive today? When did I feel most dead? To add a bit more fuel to the fire, schedule these questions during times where you are either commuting, walking, or lying around.",
+"chineseText": "5:00：我在假装“不重要”的、最重要的那件事是什么？7:30：我今天做了哪些事是为了保护身份认同，而不是真心想做？（提示：多半都是。）9:00：我今天什么时候最有生命力？什么时候最像行尸走肉？再给火加点油：把这些问题安排在你通勤、散步或躺着发呆的时候。",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "pretending",
+"pos": "v.",
+"trs": "假装",
+"evidence": "I’m pretending isn’t important"
+},
+{
+"itemType": "word",
+"term": "genuine",
+"pos": "adj.",
+"trs": "真实的；发自内心的",
+"evidence": "genuine desire"
+},
+{
+"itemType": "word",
+"term": "commuting",
+"pos": "v.",
+"trs": "通勤",
+"evidence": "either commuting"
+},
+{
+"itemType": "phrase",
+"term": "fuel to the fire",
+"pos": "",
+"trs": "火上加油（加强刺激）",
+"evidence": "add a bit more fuel to the fire"
+}
+]
+}
+},
+{
+"englishText": "What would change if I stopped needing people to see me as [the identity you wrote in question 10]? Where in my life am I trading aliveness for safety? What’s the smallest version of the person I want to become that I could be tomorrow?",
+"chineseText": "如果我不再需要别人把我看成【你在第 10 题写下的身份】，会有什么改变？在我的生活里，我在哪里用“安全感”换掉了“活着的感觉”？我想成为的那个人，最小、最轻量的一版，明天我能做到什么程度？",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "trading",
+"pos": "v.",
+"trs": "交换；用…换…",
+"evidence": "trading aliveness for safety"
+},
+{
+"itemType": "word",
+"term": "aliveness",
+"pos": "n.",
+"trs": "鲜活感；活着的充实感",
+"evidence": "trading aliveness for safety"
+},
+{
+"itemType": "word",
+"term": "smallest",
+"pos": "adj.",
+"trs": "最小化版本的",
+"evidence": "smallest version"
+}
+]
+}
+}
+]
+},
+{
+"sectionTitle": "Part 3) Evening – Synthesizing Insight – Entering A Season Of Progress",
+"paragraphs": [
+{
+"englishText": "If you followed that process, I would be surprised if you didn’t have at least one profound insight that could alter the course of your life. Now, we need to make those known, integrate them into who we are, and act on them to begin solidifying our journey to a new level of mind. After today, what feels most true about why you’ve been stuck? What is the actual enemy? Name it clearly. Not circumstances. Not other people. The internal pattern or belief that has been running the show.",
+"chineseText": "如果你照着流程做了，我会很惊讶你没有至少一个足以改变人生走向的深刻洞见。现在我们要把这些洞见明确下来，融进我们的自我之中，并付诸行动，开始把通往更高心智层级的旅程“固化”起来。今天之后，你觉得自己之所以卡住，最真实的原因是什么？真正的敌人是谁？把它说清楚——不是环境，不是别人，而是那个一直在主导一切的内在模式或信念。",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "profound",
+"pos": "adj.",
+"trs": "深刻的",
+"evidence": "one profound insight"
+},
+{
+"itemType": "word",
+"term": "alter",
+"pos": "v.",
+"trs": "改变；改写",
+"evidence": "alter the course"
+},
+{
+"itemType": "word",
+"term": "integrate",
+"pos": "v.",
+"trs": "整合；融入",
+"evidence": "integrate them into"
+},
+{
+"itemType": "phrase",
+"term": "running the show",
+"pos": "",
+"trs": "在幕后操盘；主导一切",
+"evidence": "has been running the show"
+}
+]
+}
+},
+{
+"englishText": "Write a single sentence that captures what you refuse to let your life become. This is your anti-vision compressed. It should make you feel something when you read it. Write a single sentence that captures what you’re building toward, knowing it will evolve. This is your vision MVP. Lastly, we need to create goals. Again, these aren’t goals that you set for the sake of achievement, because goals are just projections. They are unreliable and make you feel bound to something that will inevitably change.",
+"chineseText": "写一句话，概括你绝不允许自己的人生变成什么样——这就是压缩版反愿景；读到它时你应该会有感觉。再写一句话，概括你正在构建、且知道会不断进化的方向——这是你的愿景 MVP。最后，我们需要设定目标。但再次强调：这些不是为了“成就感”而设的目标，因为目标只是投射，它并不可靠，还会让你觉得被绑在一个注定会变化的东西上。",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "refuse",
+"pos": "v.",
+"trs": "拒绝允许；坚决不让",
+"evidence": "refuse to let your life become"
+},
+{
+"itemType": "word",
+"term": "compressed",
+"pos": "adj.",
+"trs": "压缩的；浓缩的",
+"evidence": "anti-vision compressed"
+},
+{
+"itemType": "word",
+"term": "evolve",
+"pos": "v.",
+"trs": "演化；发展",
+"evidence": "knowing it will evolve"
+},
+{
+"itemType": "word",
+"term": "inevitably",
+"pos": "adv.",
+"trs": "不可避免地",
+"evidence": "will inevitably change"
+}
+]
+}
+},
+{
+"englishText": "Instead, think of goals as a point of view. A lens that you can exchange to enter the right state of mind to perform the action that will lead away from the life you don’t want. Do not worry about some kind of finish line, because as we will find, it doesn’t exist. Enjoyment is found in progress. One-year lens: What would have to be true in one year for you to know you’ve broken the old pattern? One concrete thing.",
+"chineseText": "相反，把目标当成一种视角：一副你可以随时更换的镜头，让你进入合适的心态去做那些能带你远离不想要的人生的行动。别纠结什么终点线，因为正如我们会发现的那样，它根本不存在。快乐来自进步。一年镜头：一年后要发生什么，你才会确定自己打破了旧模式？写一件具体的事。",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "exchange",
+"pos": "v.",
+"trs": "更换；替换",
+"evidence": "lens that you can exchange"
+},
+{
+"itemType": "word",
+"term": "perform",
+"pos": "v.",
+"trs": "执行；做出",
+"evidence": "perform the action"
+},
+{
+"itemType": "word",
+"term": "finish",
+"pos": "n.",
+"trs": "终点（finish line）",
+"evidence": "finish line"
+},
+{
+"itemType": "phrase",
+"term": "lead away from",
+"pos": "",
+"trs": "带你远离",
+"evidence": "lead away from the life you don’t want"
+}
+]
+}
+},
+{
+"englishText": "One-month lens: What would have to be true in one month for the one-year lens to remain possible? Daily lens: What are 2-3 actions you can timeblock tomorrow that the person you’re becoming would simply do? That was a lot. Hopefully it was helpful. But we have one last piece to lock it all in. Stick with me.",
+"chineseText": "一月镜头：一个月后要发生什么，才让“一年镜头”仍然可能？日镜头：明天你能时间块安排哪 2–3 个动作，是你正在成为的那个人会自然去做的？信息量很大，希望对你有用。但我们还有最后一块拼图来把一切锁死。跟紧我。",
+"metadata": {
+"lexicalItemsPlan": [
+{
+"itemType": "word",
+"term": "remain",
+"pos": "v.",
+"trs": "仍然保持；继续存在",
+"evidence": "remain possible"
+},
+{
+"itemType": "word",
+"term": "timeblock",
+"pos": "v.",
+"trs": "用时间块安排",
+"evidence": "can timeblock tomorrow"
+},
+{
+"itemType": "word",
+"term": "lock",
+"pos": "v.",
+"trs": "锁定；固定下来",
+"evidence": "lock it all in"
+},
+{
+"itemType": "phrase",
+"term": "Stick with me",
+"pos": "",
+"trs": "跟紧我；继续看下去",
+"evidence": "Stick with me."
+}
+]
+}
+}
+]
+},
+{
+  "sections": [
+    {
+      "sectionTitle": "VII – Turn Your Life Into A Video Game",
+      "paragraphs": [
+        {
+          "englishText": "You now have all of the components that lead to a good life. Now, it may be helpful to organize all of your insights into one coherent plan. Pull out a new page and write down these 6 components:\n1) Anti-vision — What is the bane of my existence, or the life I never want to experience again?\n2) Vision — What is the ideal life that I think I want and can improve as I work toward it?\n3) 1-year goal — What will my life look like in 1 year time, and is that closer to the life I want?\n4) 1-month project — What do I need to learn? What skills do I need to acquire? What can I build that will move me closer to the one-year goal?\n5) Daily levers — What are the priority, needle-moving tasks that bring my project closer to completion?\n6) Constraints — What am I not willing to sacrifice to achieve my vision from the ground up?",
+          "chineseText": "你现在已经拥有通往美好生活的全部要素。现在，把你的所有思考整理成一个连贯的计划会很有帮助。拿出一页新纸，写下这 6 个组成部分：\n1）反愿景——什么是我生命中的痛点，或者我再也不想经历的那种生活？\n2）愿景——我理想中的生活是什么样的？在朝它努力的过程中，我能不断优化它吗？\n3）一年目标——一年后的我会是什么样？那样的生活是否更接近我真正想要的？\n4）一月项目——我需要学习什么？需要掌握哪些技能？我可以做出什么成果，让自己更接近这一年目标？\n5）每日杠杆——哪些是优先级最高、真正推动进展的关键任务？\n6）约束条件——为了从零打造我的愿景，我有哪些底线是绝不愿意牺牲的？",
+          "metadata": {
+            "lexicalItemsPlan": [
+              {
+                "itemType": "word",
+                "term": "coherent",
+                "pos": "adj.",
+                "trs": "连贯的；有条理的",
+                "evidence": "one coherent plan"
+              },
+              {
+                "itemType": "word",
+                "term": "bane",
+                "pos": "n.",
+                "trs": "祸根；痛苦根源",
+                "evidence": "the bane of my existence"
+              },
+              {
+                "itemType": "phrase",
+                "term": "work toward",
+                "pos": "",
+                "trs": "朝……努力",
+                "evidence": "work toward it"
+              },
+              {
+                "itemType": "word",
+                "term": "acquire",
+                "pos": "v.",
+                "trs": "习得；获得",
+                "evidence": "What skills do I need to acquire?"
+              },
+              {
+                "itemType": "phrase",
+                "term": "needle-moving tasks",
+                "pos": "",
+                "trs": "真正推动进展的任务",
+                "evidence": "needle-moving tasks"
+              },
+              {
+                "itemType": "phrase",
+                "term": "from the ground up",
+                "pos": "",
+                "trs": "从零开始；彻底地",
+                "evidence": "from the ground up"
+              }
+            ]
+          }
+        },
+        {
+          "englishText": "Why is this so powerful? Because these components literally create your own little world. If you are meant to pursue this hierarchy of goals at this stage of your life, you will have no other option but to become obsessed. You will feel the pull to something greater. You will not see anything else as an option. You turn your life into a video game. Because games are the poster child for obsession, enjoyment, and flow states.",
+          "chineseText": "为什么这如此强大？因为这些要素实际上会为你创造一个属于自己的小世界。如果在你人生的这个阶段，你注定要去追求这套分层目标体系，那你别无选择，只能全身心投入。你会感受到一种更宏大目标的牵引。你不会再把其他事情当作选项。你把人生变成了一场电子游戏。因为游戏正是沉迷、快乐和心流状态的典型代表。",
+          "metadata": {
+            "lexicalItemsPlan": [
+              {
+                "itemType": "word",
+                "term": "hierarchy",
+                "pos": "n.",
+                "trs": "层级体系",
+                "evidence": "this hierarchy of goals"
+              },
+              {
+                "itemType": "word",
+                "term": "obsessed",
+                "pos": "adj.",
+                "trs": "痴迷的",
+                "evidence": "to become obsessed"
+              },
+              {
+                "itemType": "phrase",
+                "term": "poster child",
+                "pos": "",
+                "trs": "典型代表",
+                "evidence": "the poster child for obsession"
+              }
+            ]
+          }
+        },
+        {
+          "englishText": "They have all the components that lead to focus and clarity, so if we reverse engineer what those components are, we can live in a state of deeper enjoyment, less distractions, and more success. Your vision is how you win. At least until the game evolves. Your anti-vision is what’s at stake. What happens if you lose or give up. Your 1 year goal is the mission. This is your sole priority in life.",
+          "chineseText": "它们具备所有能带来专注与清晰感的要素，因此，如果我们反向拆解这些要素究竟是什么，我们就能活在一种更深层的享受、更少干扰和更多成功的状态中。你的愿景就是你获胜的方式——至少在这场游戏升级之前如此。你的反愿景则是赌注所在，是你失败或放弃时将会面对的结果。你的一年目标就是任务本身，这是你人生中唯一的首要事项。",
+          "metadata": {
+            "lexicalItemsPlan": [
+              {
+                "itemType": "phrase",
+                "term": "reverse engineer",
+                "pos": "",
+                "trs": "反向拆解；倒推分析",
+                "evidence": "reverse engineer"
+              },
+              {
+                "itemType": "phrase",
+                "term": "at stake",
+                "pos": "",
+                "trs": "利害攸关；风险所在",
+                "evidence": "what’s at stake"
+              },
+              {
+                "itemType": "word",
+                "term": "sole",
+                "pos": "adj.",
+                "trs": "唯一的",
+                "evidence": "sole priority"
+              }
+            ],
+            "grammarPlan": [
+              {
+                "title": "别把 if 条件读乱",
+                "quote": "so if we reverse engineer what those components are, we can live in a state of deeper enjoyment, less distractions, and more success.",
+                "explanation": "常见误读：把what those components are当主句；正确理解：主干是we can live，if是条件。"
+              }
+            ]
+          }
+        },
+        {
+          "englishText": "Your 1 month project is the boss fight. How you gain XP and acquire loot. Your daily levers are the quests. The daily process that unlocks new opportunities. Your constraints are the rules. The limitations that encourage creativity. All of these act as a concentric set of circles, like a forcefield, that guard your mind from distractions and shiny objects. The more you play the game, the stronger this force becomes, and soon enough it becomes who you are, and you wouldn’t have it any other way.",
+          "chineseText": "你的一月项目就是“打 boss”。那是你获取经验值和战利品的方式。你的每日杠杆就是任务清单，是每天解锁新机会的过程。你的约束条件就是规则，是激发创造力的限制。所有这些构成一圈圈同心圆，如同一道力场，保护你的心智不被干扰和新奇事物吸引。你越投入这场游戏，这种力量就越强，渐渐地，它会成为你的一部分，而你也不会希望它变成别的样子。",
+          "metadata": {
+            "lexicalItemsPlan": [
+              {
+                "itemType": "word",
+                "term": "concentric",
+                "pos": "adj.",
+                "trs": "同心的",
+                "evidence": "a concentric set of circles"
+              },
+              {
+                "itemType": "word",
+                "term": "forcefield",
+                "pos": "n.",
+                "trs": "力场；防护场",
+                "evidence": "like a forcefield"
+              },
+              {
+                "itemType": "word",
+                "term": "loot",
+                "pos": "n.",
+                "trs": "战利品；奖励",
+                "evidence": "acquire loot"
+              }
+            ],
+            "grammarPlan": [
+              {
+                "title": "先抓主干再看比喻",
+                "quote": "All of these act as a concentric set of circles, like a forcefield, that guard your mind from distractions and shiny objects.",
+                "explanation": "常见误读：误把like a forcefield当主干；正确理解：主干是All of these act，后面是补充说明。"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

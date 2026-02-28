@@ -1,0 +1,80 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.echogle.server.mapper.ArticleMapper">
+
+    <select id="queryArticlePage" resultType="com.echogle.server.vo.ArticleListVO">
+        SELECT
+            a.id,
+            a.title,
+            a.author,
+            a.description,
+            a.category_code,
+            a.difficulty_code,
+            a.read_time_minutes,
+            COALESCE(uas.read_progress, 0) AS read_progress,
+            uas.last_read_time,
+            COALESCE(uas.is_favorite, 0) = 1 AS is_favorite
+        FROM article AS a
+        LEFT JOIN user_article_stat AS uas
+               ON uas.article_id = a.id
+              AND uas.user_id = #{userId}
+              AND uas.is_deleted = 0
+        WHERE a.is_deleted = 0
+          AND a.status = 1
+        <if test="dto.categoryCode != null and dto.categoryCode != '' and dto.categoryCode != 'all'">
+            AND a.category_code = #{dto.categoryCode}
+        </if>
+        <if test="dto.difficultyCode != null and dto.difficultyCode != '' and dto.difficultyCode != 'all'">
+            AND a.difficulty_code = #{dto.difficultyCode}
+        </if>
+        <if test="dto.isFavorite != null and dto.isFavorite">
+            AND COALESCE(uas.is_favorite, 0) = 1
+        </if>
+        ORDER BY a.id DESC
+    </select>
+
+    <resultMap id="ArticleDetailRowMap" type="com.echogle.server.bo.ArticleDetailRowBO">
+        <result property="title" column="title"/>
+        <result property="author" column="author"/>
+        <result property="description" column="description"/>
+        <result property="categoryCode" column="category_code"/>
+        <result property="difficultyCode" column="difficulty_code"/>
+        <result property="readTimeMinutes" column="read_time_minutes"/>
+        <result property="sourceUrl" column="source_url"/>
+        <result property="id" column="id"/>
+        <result property="sortOrder" column="sort_order"/>
+        <result property="sectionTitle" column="section_title"/>
+        <result property="englishText" column="english_text"/>
+        <result property="chineseText" column="chinese_text"/>
+        <result property="audioUrl" column="audio_url"/>
+        <result property="audioTimestamp" column="audio_timestamp"/>
+        <result property="metadata" column="metadata"
+                typeHandler="com.echogle.server.config.mybatis.ArticleMetadataTypeHandler"/>
+    </resultMap>
+
+    <select id="queryDetail" resultMap="ArticleDetailRowMap">
+        SELECT
+            a.title,
+            a.author,
+            a.description,
+            a.category_code,
+            a.difficulty_code,
+            a.read_time_minutes,
+            a.source_url,
+            ap.id,
+            ap.sort_order,
+            ap.section_title,
+            ap.english_text,
+            ap.chinese_text,
+            ap.audio_url,
+            ap.audio_timestamp,
+            ap.metadata
+        FROM article AS a
+        INNER JOIN article_paragraph AS ap ON a.id = ap.article_id
+        WHERE a.is_deleted = 0
+          AND ap.is_deleted = 0
+          AND a.status = 1
+          AND a.id = #{articleId}
+        ORDER BY ap.sort_order
+    </select>
+</mapper>

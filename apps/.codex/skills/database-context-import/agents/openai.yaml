@@ -1,0 +1,4 @@
+interface:
+  display_name: "数据库上下文导入"
+  short_description: "沉淀数据库 schema，编码时先查后写，减少字段猜测"
+  default_prompt: "使用 $database-context-import，优先引用 references/echogle-main.md 与对应分表 DDL，再生成 SQL 或后端代码。"
