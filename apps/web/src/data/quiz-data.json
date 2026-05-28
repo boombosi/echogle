@@ -5,10 +5,10 @@
       "id": "q1",
       "question": "What is the main topic of this article?",
       "options": [
-        "A. The history of renewable energy",
-        "B. The growth and challenges of renewable energy",
-        "C. The decline of fossil fuels",
-        "D. Government policies on climate change"
+        "The history of renewable energy",
+        "The growth and challenges of renewable energy",
+        "The decline of fossil fuels",
+        "Government policies on climate change"
       ],
       "correctIndex": 1,
       "explanation": "文章主要讨论了可再生能源的增长及其面临的挑战，特别是储能技术方面。"
@@ -17,10 +17,10 @@
       "id": "q2",
       "question": "By how much have solar panel costs dropped since 2010?",
       "options": [
-        "A. About 50%",
-        "B. About 30%",
-        "C. Nearly 90%",
-        "D. About 70%"
+        "About 50%",
+        "About 30%",
+        "Nearly 90%",
+        "About 70%"
       ],
       "correctIndex": 2,
       "explanation": "文章明确指出太阳能电池板成本自2010年以来下降了近90%。"
@@ -29,10 +29,10 @@
       "id": "q3",
       "question": "What is identified as the main challenge for renewable energy?",
       "options": [
-        "A. Government regulation",
-        "B. Energy storage technology",
-        "C. Public acceptance",
-        "D. Manufacturing capacity"
+        "Government regulation",
+        "Energy storage technology",
+        "Public acceptance",
+        "Manufacturing capacity"
       ],
       "correctIndex": 1,
       "explanation": "文章提到储能技术需要进一步发展以应对太阳能和风能的间歇性特点。"

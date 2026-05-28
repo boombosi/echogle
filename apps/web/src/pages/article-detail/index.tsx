@@ -343,23 +343,28 @@ export default function ArticleDetailPage() {
       </div>
 
       {quiz && quizLayout === 'side' ? (
-        <div className="flex gap-6 items-start">
-          <div className="flex-1 min-w-0">
-            <ArticleContent
-              article={articleDetail}
-              contentRef={contentRef}
-              expandedTranslations={expandedTranslations}
-              activeAnnotation={activeAnnotation}
-              onToggleTranslation={toggleTranslation}
-              onAnnotationClick={(annotation, rect) => {
-                void handleAnnotationClick(annotation, rect)
-              }}
-            />
+        <>
+          <div className="flex gap-6 items-start">
+            <div className="flex-1 min-w-0">
+              <ArticleContent
+                article={articleDetail}
+                contentRef={contentRef}
+                expandedTranslations={expandedTranslations}
+                activeAnnotation={activeAnnotation}
+                onToggleTranslation={toggleTranslation}
+                onAnnotationClick={(annotation, rect) => {
+                  void handleAnnotationClick(annotation, rect)
+                }}
+              />
+            </div>
+            <div className="hidden lg:block w-80 flex-shrink-0 sticky top-24">
+              <ComprehensionQuiz questions={quiz.questions} />
+            </div>
           </div>
-          <div className="hidden lg:block w-80 flex-shrink-0 sticky top-24">
+          <div className="block lg:hidden mt-8">
             <ComprehensionQuiz questions={quiz.questions} />
           </div>
-        </div>
+        </>
       ) : (
         <>
           <ArticleContent
