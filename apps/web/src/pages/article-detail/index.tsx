@@ -13,6 +13,10 @@ import type { DictionaryEntry, LexicalDictionary, LexicalItem, WordBook } from '
 import ArticleContent from './components/ArticleContent'
 import ArticleHeader from './components/ArticleHeader'
 import FloatingTranslationCard from './components/FloatingTranslationCard'
+import ReadingSettings from '@/components/article/ReadingSettings'
+import ComprehensionQuiz from '@/components/quiz/ComprehensionQuiz'
+import type { QuizLayout, ArticleQuiz } from '@/types'
+import quizData from '@/data/quiz-data.json'
 
 const READ_PROGRESS_THROTTLE_MS = 5000
 const READ_PROGRESS_COMPLETE_THRESHOLD = 95
@@ -62,6 +66,20 @@ export default function ArticleDetailPage() {
   const [isLoading, setIsLoading] = useState(true)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const [wordBooks, setWordBooks] = useState<WordBook[]>([])
+  const [quizLayout, setQuizLayout] = useState<QuizLayout>(() => {
+    const stored = localStorage.getItem('echogle-quiz-layout')
+    return stored === 'side' ? 'side' : 'bottom'
+  })
+  const [quiz, setQuiz] = useState<ArticleQuiz | null>(null)
+
+  useEffect(() => {
+    const articleId = typeof id === 'string' ? id.trim() : ''
+    if (articleId && (quizData as ArticleQuiz).articleId === articleId) {
+      setQuiz(quizData as ArticleQuiz)
+    } else {
+      setQuiz(null)
+    }
+  }, [id])
 
   useLearningDurationReporter({
     sourceType: 'article',
@@ -273,6 +291,11 @@ export default function ArticleDetailPage() {
     }
   }
 
+  const handleLayoutChange = (layout: QuizLayout) => {
+    setQuizLayout(layout)
+    localStorage.setItem('echogle-quiz-layout', layout)
+  }
+
   if (isLoading) {
     return (
       <div className="p-8 max-w-3xl mx-auto text-center py-20">
@@ -311,16 +334,51 @@ export default function ArticleDetailPage() {
         difficultyName={difficultyName}
       />
 
-      <ArticleContent
-        article={articleDetail}
-        contentRef={contentRef}
-        expandedTranslations={expandedTranslations}
-        activeAnnotation={activeAnnotation}
-        onToggleTranslation={toggleTranslation}
-        onAnnotationClick={(annotation, rect) => {
-          void handleAnnotationClick(annotation, rect)
-        }}
-      />
+      <div className="flex items-center justify-end mb-4">
+        <ReadingSettings
+          currentLayout={quizLayout}
+          onLayoutChange={handleLayoutChange}
+          hasQuiz={quiz !== null}
+        />
+      </div>
+
+      {quiz && quizLayout === 'side' ? (
+        <div className="flex gap-6 items-start">
+          <div className="flex-1 min-w-0">
+            <ArticleContent
+              article={articleDetail}
+              contentRef={contentRef}
+              expandedTranslations={expandedTranslations}
+              activeAnnotation={activeAnnotation}
+              onToggleTranslation={toggleTranslation}
+              onAnnotationClick={(annotation, rect) => {
+                void handleAnnotationClick(annotation, rect)
+              }}
+            />
+          </div>
+          <div className="hidden lg:block w-80 flex-shrink-0 sticky top-24">
+            <ComprehensionQuiz questions={quiz.questions} />
+          </div>
+        </div>
+      ) : (
+        <>
+          <ArticleContent
+            article={articleDetail}
+            contentRef={contentRef}
+            expandedTranslations={expandedTranslations}
+            activeAnnotation={activeAnnotation}
+            onToggleTranslation={toggleTranslation}
+            onAnnotationClick={(annotation, rect) => {
+              void handleAnnotationClick(annotation, rect)
+            }}
+          />
+          {quiz && (
+            <div className="mt-8">
+              <ComprehensionQuiz questions={quiz.questions} />
+            </div>
+          )}
+        </>
+      )}
 
       {activeAnnotation && cardPosition && (
         <FloatingTranslationCard
