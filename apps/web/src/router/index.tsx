@@ -13,6 +13,7 @@ import WordBookDetailPage from '@/pages/word-book-detail'
 import WordBooksPage from '@/pages/word-books'
 import LandingPage from '@/pages/landing'
 import TestTranslateUIPage from '@/pages/test'
+import QuizDemoPage from '@/pages/quiz-demo'
 
 function isLoggedIn(): boolean {
   const token = localStorage.getItem('token')?.trim() ?? ''
@@ -130,6 +131,10 @@ const router = createBrowserRouter([
       {
         path: '/test',
         element: <TestTranslateUIPage />,
+      },
+      {
+        path: '/quiz-demo',
+        element: <QuizDemoPage />,
       },
       {
         path: '*',

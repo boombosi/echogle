@@ -1,11 +1,9 @@
 ﻿import axios from 'axios'
 import { toast } from 'sonner'
-// const url=import.meta.env.VITE_API_BASE_URL|| 'http://localhost:8080'
-/**
- * Axios 实例。
- */
+const baseURL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080'
+
 const request = axios.create({
-  baseURL:  "https://www.echogle.com/api",
+  baseURL,
   timeout: 10000,
 })
 
