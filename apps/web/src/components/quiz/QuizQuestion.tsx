@@ -16,7 +16,6 @@ export default function QuizQuestion({
   onSelect,
 }: QuizQuestionProps) {
   const selectedIndex = answer.selectedIndex
-  const isCorrect = showResult && selectedIndex === question.correctIndex
 
   return (
     <div className="border border-charcoal/10 rounded-xl p-4 bg-white">
