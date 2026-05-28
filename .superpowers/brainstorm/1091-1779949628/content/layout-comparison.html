@@ -1,0 +1,175 @@
+<h2>阅读理解测试 - 两种布局方案</h2>
+<p class="subtitle">用户可以在文章阅读页通过"阅读设置"按钮自由切换测试题显示位置</p>
+
+<div class="section">
+  <h3>方案 A：文章末尾（默认）</h3>
+  <p class="subtitle">测试题显示在所有段落后方，阅读完文章后滚动到底部做题</p>
+</div>
+
+<div class="mockup">
+  <div class="mockup-header">方案 A - 底部布局预览</div>
+  <div class="mockup-body" style="max-height: 380px; overflow-y: auto;">
+    <!-- 文章区域 -->
+    <div style="background: #F7F3EE; border-radius: 8px; padding: 16px; margin-bottom: 12px;">
+      <p style="font-weight: 600; margin-bottom: 8px; color: #2C2C2C;">📖 The Future of Renewable Energy</p>
+      <p style="font-size: 13px; color: #555; line-height: 1.7;">
+        Renewable energy sources have seen unprecedented growth in the past decade. Solar and wind power now account for over 20% of global electricity generation...
+      </p>
+      <p style="font-size: 13px; color: #555; line-height: 1.7; margin-top: 6px;">
+        The cost of solar panels has dropped by nearly 90% since 2010, making it increasingly competitive with fossil fuels. Governments worldwide are setting ambitious targets...
+      </p>
+      <p style="font-size: 13px; color: #555; line-height: 1.7; margin-top: 6px;">
+        However, challenges remain. Energy storage technology needs to advance further to handle the intermittent nature of solar and wind power...
+      </p>
+    </div>
+
+    <!-- 阅读设置按钮 -->
+    <div style="display: flex; justify-content: flex-end; margin-bottom: 10px;">
+      <div class="mock-button" style="font-size: 12px; padding: 4px 12px;">⚙️ 阅读设置 ▾</div>
+    </div>
+
+    <!-- 测试题区域 -->
+    <div style="background: #FFF; border: 2px solid #D4A574; border-radius: 12px; padding: 16px;">
+      <p style="font-weight: 700; font-size: 15px; margin-bottom: 12px; color: #2C2C2C;">📝 阅读理解测验</p>
+      <div style="margin-bottom: 12px;">
+        <p style="font-size: 13px; font-weight: 600; color: #333;">1. What percentage of global electricity comes from solar and wind?</p>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px;">
+          <div class="mock-button" style="font-size: 12px; background: #E8F5E9; color: #2E7D32; border-color: #A5D6A7;">A. About 10%</div>
+          <div class="mock-button" style="font-size: 12px;">B. Over 20%</div>
+          <div class="mock-button" style="font-size: 12px;">C. Nearly 50%</div>
+          <div class="mock-button" style="font-size: 12px;">D. Less than 5%</div>
+        </div>
+      </div>
+      <div style="margin-bottom: 12px;">
+        <p style="font-size: 13px; font-weight: 600; color: #333;">2. How much have solar panel costs dropped since 2010?</p>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px;">
+          <div class="mock-button" style="font-size: 12px;">A. About 50%</div>
+          <div class="mock-button" style="font-size: 12px;">B. About 30%</div>
+          <div class="mock-button" style="font-size: 12px;">C. Nearly 90%</div>
+          <div class="mock-button" style="font-size: 12px;">D. About 70%</div>
+        </div>
+      </div>
+      <div style="margin-bottom: 12px;">
+        <p style="font-size: 13px; font-weight: 600; color: #333;">3. What is the main challenge mentioned for renewable energy?</p>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px;">
+          <div class="mock-button" style="font-size: 12px;">A. Government regulation</div>
+          <div class="mock-button" style="font-size: 12px;">B. Energy storage technology</div>
+          <div class="mock-button" style="font-size: 12px;">C. Public acceptance</div>
+          <div class="mock-button" style="font-size: 12px;">D. Manufacturing capacity</div>
+        </div>
+      </div>
+      <div style="text-align: center; margin-top: 14px;">
+        <div class="mock-button" style="font-size: 13px; background: #D4A574; color: #FFF; border: none; padding: 8px 24px;">提交答案</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr style="margin: 24px 0; border-color: #E8E1D5;">
+
+<div class="section">
+  <h3>方案 B：文章右侧（分栏模式）</h3>
+  <p class="subtitle">文章和测试题左右并排显示，可以边阅读边做题，无需来回滚动</p>
+</div>
+
+<div class="mockup">
+  <div class="mockup-header">方案 B - 右侧分栏布局预览</div>
+  <div class="mockup-body" style="display: flex; gap: 16px; max-height: 440px; overflow: hidden;">
+    <!-- 左栏：文章 -->
+    <div style="flex: 1; min-width: 0; overflow-y: auto; background: #F7F3EE; border-radius: 8px; padding: 16px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+        <p style="font-weight: 600; color: #2C2C2C;">📖 The Future of Renewable Energy</p>
+        <div class="mock-button" style="font-size: 11px; padding: 3px 10px;">⚙️ 阅读设置 ▾</div>
+      </div>
+      <p style="font-size: 13px; color: #555; line-height: 1.7;">
+        Renewable energy sources have seen unprecedented growth in the past decade. Solar and wind power now account for over 20% of global electricity generation. The cost of solar panels has dropped by nearly 90% since 2010, making it increasingly competitive with fossil fuels.
+      </p>
+      <p style="font-size: 13px; color: #555; line-height: 1.7; margin-top: 8px;">
+        Governments worldwide are setting ambitious targets for renewable energy adoption. The European Union aims to achieve 40% renewable energy by 2030. China has become the world's largest producer of solar panels and wind turbines.
+      </p>
+      <p style="font-size: 13px; color: #555; line-height: 1.7; margin-top: 8px;">
+        However, challenges remain. Energy storage technology needs to advance further to handle the intermittent nature of solar and wind power. Battery technology is improving rapidly, but grid-scale storage solutions are still expensive and limited in capacity.
+      </p>
+      <p style="font-size: 13px; color: #555; line-height: 1.7; margin-top: 8px;">
+        Despite these challenges, the transition to renewable energy is accelerating. Investment in clean energy reached a record $500 billion in 2023. The International Energy Agency projects that renewables will become the largest source of global electricity by 2025.
+      </p>
+    </div>
+
+    <!-- 右栏：测试题 -->
+    <div style="width: 300px; flex-shrink: 0; overflow-y: auto; background: #FFF; border: 2px solid #D4A574; border-radius: 12px; padding: 16px;">
+      <p style="font-weight: 700; font-size: 14px; margin-bottom: 10px; color: #2C2C2C; position: sticky; top: 0; background: #FFF; padding-bottom: 8px; border-bottom: 1px solid #EEE;">📝 阅读理解测验</p>
+      <div style="margin-bottom: 10px;">
+        <p style="font-size: 12px; font-weight: 600; color: #333;">1. What % of global electricity comes from solar and wind?</p>
+        <div style="display: flex; flex-direction: column; gap: 3px; margin-top: 4px;">
+          <div class="mock-button" style="font-size: 11px; padding: 4px 10px; text-align: left;">A. About 10%</div>
+          <div class="mock-button" style="font-size: 11px; padding: 4px 10px; text-align: left; background: #E8F5E9; color: #2E7D32;">B. Over 20% ✓</div>
+          <div class="mock-button" style="font-size: 11px; padding: 4px 10px; text-align: left;">C. Nearly 50%</div>
+          <div class="mock-button" style="font-size: 11px; padding: 4px 10px; text-align: left;">D. Less than 5%</div>
+        </div>
+      </div>
+      <div style="margin-bottom: 10px;">
+        <p style="font-size: 12px; font-weight: 600; color: #333;">2. Solar panel cost drop since 2010?</p>
+        <div style="display: flex; flex-direction: column; gap: 3px; margin-top: 4px;">
+          <div class="mock-button" style="font-size: 11px; padding: 4px 10px; text-align: left;">A. About 50%</div>
+          <div class="mock-button" style="font-size: 11px; padding: 4px 10px; text-align: left;">B. About 30%</div>
+          <div class="mock-button" style="font-size: 11px; padding: 4px 10px; text-align: left;">C. Nearly 90%</div>
+          <div class="mock-button" style="font-size: 11px; padding: 4px 10px; text-align: left;">D. About 70%</div>
+        </div>
+      </div>
+      <div style="margin-bottom: 10px;">
+        <p style="font-size: 12px; font-weight: 600; color: #333;">3. Main challenge for renewable energy?</p>
+        <div style="display: flex; flex-direction: column; gap: 3px; margin-top: 4px;">
+          <div class="mock-button" style="font-size: 11px; padding: 4px 10px; text-align: left;">A. Government regulation</div>
+          <div class="mock-button" style="font-size: 11px; padding: 4px 10px; text-align: left;">B. Energy storage tech</div>
+          <div class="mock-button" style="font-size: 11px; padding: 4px 10px; text-align: left;">C. Public acceptance</div>
+          <div class="mock-button" style="font-size: 11px; padding: 4px 10px; text-align: left;">D. Manufacturing capacity</div>
+        </div>
+      </div>
+      <div style="text-align: center; margin-top: 10px;">
+        <div class="mock-button" style="font-size: 12px; background: #D4A574; color: #FFF; border: none; padding: 6px 20px;">提交答案</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section" style="margin-top: 24px;">
+  <h3>方案对比</h3>
+</div>
+
+<div class="pros-cons">
+  <div class="pros">
+    <h4>方案 A（底部）优点</h4>
+    <ul>
+      <li>阅读体验沉浸，不被题目打断</li>
+      <li>移动端友好，不需要宽屏幕</li>
+      <li>实现简单，布局无需改动</li>
+    </ul>
+  </div>
+  <div class="cons">
+    <h4>方案 A（底部）缺点</h4>
+    <ul>
+      <li>做题时需要来回滚动找答案</li>
+      <li>长文章尤其不方便</li>
+      <li>降低了边读边练的灵活性</li>
+    </ul>
+  </div>
+</div>
+
+<div class="pros-cons" style="margin-top: 16px;">
+  <div class="pros">
+    <h4>方案 B（右侧分栏）优点</h4>
+    <ul>
+      <li>边阅读边做题，高效对照</li>
+      <li>无需来回滚动，体验流畅</li>
+      <li>适合深度阅读理解训练</li>
+    </ul>
+  </div>
+  <div class="cons">
+    <h4>方案 B（右侧分栏）缺点</h4>
+    <ul>
+      <li>需要较宽屏幕，移动端需适配</li>
+      <li>分栏后每栏空间有限</li>
+      <li>实现稍复杂</li>
+    </ul>
+  </div>
+</div>
